@@ -1,0 +1,42 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: user-service
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://127.0.0.1:3306/smart_recruit?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: "${DB_PASSWORD:123456}"
+  data:
+    redis:
+      host: 127.0.0.1
+      port: 6379
+      password: "${REDIS_PASSWORD:123456}"
+      database: 0
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 127.0.0.1:8848
+        ip: 127.0.0.1
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    banner: false
+
+# 部署时通过环境变量 JWT_SECRET 覆盖，不要沿用这里的开发默认值
+jwt:
+  secret: ${JWT_SECRET:recruit-system-jwt-secret-key-2026-smart-recruitment-platform}
+  expire-hours: 24
+
+# 登录保护: 同一账号 lock-minutes 分钟内密码错误达到 max-failures 次后暂时锁定
+login-guard:
+  max-failures: 5
+  lock-minutes: 15
+
+logging:
+  level:
+    com.recruit: info

@@ -1,0 +1,282 @@
+{
+	"pages": [
+		{
+			"path": "pages/login/login",
+			"style": {
+				"navigationBarTitleText": "登录",
+				"navigationStyle": "custom"
+			}
+		},
+		{
+			"path": "pages/register/seeker",
+			"style": {
+				"navigationBarTitleText": "注册求职者"
+			}
+		},
+		{
+			"path": "pages/register/hr",
+			"style": {
+				"navigationBarTitleText": "注册企业HR"
+			}
+		},
+		{
+			"path": "pages/seeker/home",
+			"style": {
+				"navigationBarTitleText": "智能招聘",
+				"enablePullDownRefresh": true,
+				"h5": {
+					"pullToRefresh": {
+						"color": "#4f46e5"
+					}
+				}
+			}
+		},
+		{
+			"path": "pages/seeker/job-detail",
+			"style": {
+				"navigationBarTitleText": "岗位详情"
+			}
+		},
+		{
+			"path": "pages/seeker/resume",
+			"style": {
+				"navigationBarTitleText": "我的简历",
+				"enablePullDownRefresh": true,
+				"h5": {
+					"pullToRefresh": {
+						"color": "#4f46e5"
+					}
+				}
+			}
+		},
+		{
+			"path": "pages/seeker/applications",
+			"style": {
+				"navigationBarTitleText": "我的投递",
+				"enablePullDownRefresh": true,
+				"h5": {
+					"pullToRefresh": {
+						"color": "#4f46e5"
+					}
+				}
+			}
+		},
+		{
+			"path": "pages/seeker/ai-interview",
+			"style": {
+				"navigationBarTitleText": "文字面试"
+			}
+		},
+		{
+			"path": "pages/seeker/interviews",
+			"style": {
+				"navigationBarTitleText": "我的面试",
+				"enablePullDownRefresh": true,
+				"h5": {
+					"pullToRefresh": {
+						"color": "#4f46e5"
+					}
+				}
+			}
+		},
+		{
+			"path": "pages/seeker/profile",
+			"style": {
+				"navigationBarTitleText": "个人中心"
+			}
+		},
+		{
+			"path": "pages/hr/home",
+			"style": {
+				"navigationBarTitleText": "招聘工作台",
+				"enablePullDownRefresh": true,
+				"h5": {
+					"pullToRefresh": {
+						"color": "#4f46e5"
+					}
+				}
+			}
+		},
+		{
+			"path": "pages/hr/jobs",
+			"style": {
+				"navigationBarTitleText": "岗位管理",
+				"enablePullDownRefresh": true,
+				"h5": {
+					"pullToRefresh": {
+						"color": "#4f46e5"
+					}
+				}
+			}
+		},
+		{
+			"path": "pages/hr/applications",
+			"style": {
+				"navigationBarTitleText": "投递管理",
+				"enablePullDownRefresh": true,
+				"h5": {
+					"pullToRefresh": {
+						"color": "#4f46e5"
+					}
+				}
+			}
+		},
+		{
+			"path": "pages/hr/applicant-detail",
+			"style": {
+				"navigationBarTitleText": "候选人详情"
+			}
+		},
+		{
+			"path": "pages/hr/interviews",
+			"style": {
+				"navigationBarTitleText": "面试管理",
+				"enablePullDownRefresh": true,
+				"h5": {
+					"pullToRefresh": {
+						"color": "#4f46e5"
+					}
+				}
+			}
+		},
+		{
+			"path": "pages/hr/interview-detail",
+			"style": {
+				"navigationBarTitleText": "面试详情"
+			}
+		},
+		{
+			"path": "pages/hr/talent-pool",
+			"style": {
+				"navigationBarTitleText": "人才库",
+				"enablePullDownRefresh": true,
+				"h5": {
+					"pullToRefresh": {
+						"color": "#4f46e5"
+					}
+				}
+			}
+		},
+		{
+			"path": "pages/hr/stats",
+			"style": {
+				"navigationBarTitleText": "招聘统计",
+				"enablePullDownRefresh": true,
+				"h5": {
+					"pullToRefresh": {
+						"color": "#4f46e5"
+					}
+				}
+			}
+		},
+		{
+			"path": "pages/hr/company",
+			"style": {
+				"navigationBarTitleText": "企业信息"
+			}
+		},
+		{
+			"path": "pages/admin/home",
+			"style": {
+				"navigationBarTitleText": "管理员工作台",
+				"enablePullDownRefresh": true,
+				"h5": {
+					"pullToRefresh": {
+						"color": "#4f46e5"
+					}
+				}
+			}
+		},
+		{
+			"path": "pages/admin/users",
+			"style": {
+				"navigationBarTitleText": "用户管理",
+				"enablePullDownRefresh": true,
+				"h5": {
+					"pullToRefresh": {
+						"color": "#4f46e5"
+					}
+				}
+			}
+		},
+		{
+			"path": "pages/admin/jobs",
+			"style": {
+				"navigationBarTitleText": "岗位监管",
+				"enablePullDownRefresh": true,
+				"h5": {
+					"pullToRefresh": {
+						"color": "#4f46e5"
+					}
+				}
+			}
+		},
+		{
+			"path": "pages/admin/companies",
+			"style": {
+				"navigationBarTitleText": "企业列表",
+				"enablePullDownRefresh": true,
+				"h5": {
+					"pullToRefresh": {
+						"color": "#4f46e5"
+					}
+				}
+			}
+		},
+		{
+			"path": "pages/admin/applications",
+			"style": {
+				"navigationBarTitleText": "平台投递",
+				"enablePullDownRefresh": true,
+				"h5": {
+					"pullToRefresh": {
+						"color": "#4f46e5"
+					}
+				}
+			}
+		},
+		{
+			"path": "pages/admin/interviews",
+			"style": {
+				"navigationBarTitleText": "平台面试",
+				"enablePullDownRefresh": true,
+				"h5": {
+					"pullToRefresh": {
+						"color": "#4f46e5"
+					}
+				}
+			}
+		},
+		{
+			"path": "pages/admin/talents",
+			"style": {
+				"navigationBarTitleText": "人才库",
+				"enablePullDownRefresh": true,
+				"h5": {
+					"pullToRefresh": {
+						"color": "#4f46e5"
+					}
+				}
+			}
+		},
+		{
+			"path": "pages/common/messages",
+			"style": {
+				"navigationBarTitleText": "消息通知",
+				"enablePullDownRefresh": true,
+				"h5": {
+					"pullToRefresh": {
+						"color": "#4f46e5"
+					}
+				}
+			}
+		}
+	],
+	"globalStyle": {
+		"navigationBarTextStyle": "white",
+		"navigationBarTitleText": "智能招聘与面试评估系统",
+		"navigationBarBackgroundColor": "#4338ca",
+		"backgroundColor": "#f4f6fb",
+		"onReachBottomDistance": 80
+	}
+}

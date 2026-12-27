@@ -1,0 +1,90 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: agent-service
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://127.0.0.1:3306/smart_recruit?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: "${DB_PASSWORD:123456}"
+  data:
+    redis:
+      host: 127.0.0.1
+      port: 6379
+      password: "${REDIS_PASSWORD:123456}"
+      database: 0
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 127.0.0.1:8848
+        ip: 127.0.0.1
+    openfeign:
+      client:
+        config:
+          default:
+            connect-timeout: 5000
+            read-timeout: 30000
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    banner: false
+
+# jwt.secret 与 service.token 必须与 gateway / user-service / biz-service 保持一致，
+# 部署时通过环境变量覆盖，不要沿用这里的开发默认值
+jwt:
+  secret: ${JWT_SECRET:recruit-system-jwt-secret-key-2026-smart-recruitment-platform}
+  expire-hours: 24
+
+# 服务间调用凭证：biz-service 调用 /agent/ai/** 时必须在请求头 X-Service-Token 中携带
+service:
+  token: ${SERVICE_TOKEN:recruit-internal-service-token-2026}
+
+# 大模型：OpenAI 兼容的 /chat/completions 接口，默认 DeepSeek。
+# 换服务商时改 backend/secrets.env 里的 LLM_BASE_URL / LLM_MODEL / LLM_API_KEY，例如智谱 https://open.bigmodel.cn/api/paas/v4 + glm-5.2。
+# 下面每一项的取值顺序：命令行参数或 JVM -D 参数 → backend/secrets.env 里写的 → 同名环境变量 → 这里写的默认值。
+# secrets.env 由 SecretsFileEnvironmentPostProcessor 在启动时读入并排在环境变量前面（真实 Key 只放在这个文件里，
+# 它在根目录 .gitignore 里，不进 git；仓库里只有 secrets.env.example 模板）。没有这个文件时才用环境变量，旧名字 DEEPSEEK_API_KEY 仍然认。
+# 不要把真实 Key 写进这个 yml 或别的会提交的文件：项目一旦打包、提交或分享，Key 就泄露了。
+# 未配置时系统自动降级为本地规则算法，功能仍可演示，结果会带“本地规则”的来源标记
+llm:
+  base-url: ${LLM_BASE_URL:https://api.deepseek.com}
+  api-key: ${LLM_API_KEY:${DEEPSEEK_API_KEY:}}
+  model: ${LLM_MODEL:deepseek-chat}
+  # 额外请求字段（JSON 对象），原样并入每次请求，用来带 OpenAI 格式里没有、服务商自己定义的参数。
+  # 智谱 GLM-5.x 默认带思考过程（更慢、更费 token），关掉用 {"thinking":{"type":"disabled"}}；
+  # GLM-5.4 / 5.3 / 5.3-flash 不允许关闭。客户端自己负责的 model、messages、temperature、response_format、stream 不会被它覆盖
+  extra-body: ${LLM_EXTRA_BODY:}
+  connect-timeout-seconds: 10
+  read-timeout-seconds: 90
+
+# 异步任务（如投递后的匹配算分）：投递请求只负责登记任务，不等待大模型返回。
+# 服务重启或执行中崩溃的任务，由定时轮询重新领起；失败按次数退避重试
+agent:
+  task:
+    poll-interval-ms: 15000
+    workers: 2
+    max-attempts: 3
+    # RUNNING 状态超过这个分钟数没有被更新，视为执行进程已不在，重新排队
+    stale-minutes: 10
+
+# 向量化（embedding）服务配置: OpenAI 兼容的 /embeddings 接口。默认使用智谱 embedding-3:
+#   数组单次最多 64 条、单个文本最多 3072 tokens、默认 2048 维（可用 EMBEDDING_DIMENSIONS 降到 256/512/1024）
+# 换其它服务时覆盖 base-url 与 model，例如硅基流动 https://api.siliconflow.cn/v1（bge-m3）、
+# 阿里云百炼 https://dashscope.aliyuncs.com/compatible-mode/v1（text-embedding-v3）。
+# api-key 同样读 backend/secrets.env（EMBEDDING_API_KEY），没有文件时用同名环境变量，不要写进配置文件。
+# 未配置 Key 时推荐召回按技能重合度排序（不走向量），其余功能不受影响。
+# 请求因过长被拒时客户端会自动对半拆批重试，batch-size 只是初始批量
+embedding:
+  base-url: ${EMBEDDING_BASE_URL:https://open.bigmodel.cn/api/paas/v4}
+  api-key: ${EMBEDDING_API_KEY:}
+  model: ${EMBEDDING_MODEL:embedding-3}
+  dimensions: ${EMBEDDING_DIMENSIONS:0}
+  batch-size: ${EMBEDDING_BATCH_SIZE:10}
+
+logging:
+  level:
+    com.recruit: info

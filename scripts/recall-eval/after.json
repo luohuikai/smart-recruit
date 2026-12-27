@@ -1,0 +1,620 @@
+{
+ "tag": "rchmyvgi",
+ "at": "2026-12-25T16:56:42.171Z",
+ "profiles": {
+  "frontend": {
+   "skills": [
+    "CSS",
+    "HTML",
+    "JavaScript",
+    "React",
+    "TypeScript",
+    "uni-app",
+    "Vue.js",
+    "Webpack"
+   ],
+   "runs": [
+    {
+     "ms": 6182,
+     "code": 200,
+     "items": [
+      {
+       "jobId": 195,
+       "title": "Web前端工程师",
+       "score": 95,
+       "reason": "同城，3年经验匹配，候选人精通React/Vue/TS及工程化，高度契合岗位要求。"
+      },
+      {
+       "jobId": 188,
+       "title": "前端组件开发工程师",
+       "score": 88,
+       "reason": "同城，技能高度匹配React/TS/Webpack，虽学历要求硕士，但3年经验可弥补。"
+      },
+      {
+       "jobId": 60,
+       "title": "微信小程序开发工程师",
+       "score": 85,
+       "reason": "同城，1-3年经验匹配，候选人具备uni-app及JS/TS技能，符合小程序开发需求。"
+      },
+      {
+       "jobId": 15,
+       "title": "前端开发工程师(React)",
+       "score": 80,
+       "reason": "技能完美匹配React/TS/Webpack，经验符合，但工作地在北京，存在城市差异。"
+      },
+      {
+       "jobId": 187,
+       "title": "Web前端工程师",
+       "score": 75,
+       "reason": "技能与经验均匹配，候选人掌握React/Vue/JS等，但工作地在北京，非同城。"
+      }
+     ],
+     "aiMeta": {
+      "source": "MODEL",
+      "model": "glm-5.2",
+      "latencyMs": 2690,
+      "promptTokens": 1492,
+      "completionTokens": 252,
+      "fallbackReason": null,
+      "callId": 759
+     },
+     "recall": {
+      "directions": [
+       "前端开发"
+      ],
+      "total": 421,
+      "pool": 60,
+      "recalled": 10,
+      "method": "vector",
+      "note": null
+     }
+    },
+    {
+     "ms": 3261,
+     "code": 200,
+     "items": [
+      {
+       "jobId": 195,
+       "title": "Web前端工程师",
+       "score": 95,
+       "reason": "3年经验匹配，技能涵盖React/Vue/TS等，上海同城，薪资契合。"
+      },
+      {
+       "jobId": 188,
+       "title": "前端组件开发工程师",
+       "score": 85,
+       "reason": "上海同城，技能高度匹配，虽要求硕士但经验与能力符合。"
+      },
+      {
+       "jobId": 60,
+       "title": "微信小程序开发工程师",
+       "score": 82,
+       "reason": "上海同城，薪资匹配，候选人具备uni-app及JS/TS开发经验。"
+      },
+      {
+       "jobId": 187,
+       "title": "Web前端工程师",
+       "score": 75,
+       "reason": "技能完全匹配，经验符合，但工作地在北京，存在地域差异。"
+      },
+      {
+       "jobId": 15,
+       "title": "前端开发工程师(React)",
+       "score": 72,
+       "reason": "React与TS技能匹配，经验符合，但工作地在北京且薪资偏高。"
+      }
+     ],
+     "aiMeta": {
+      "source": "MODEL",
+      "model": "glm-5.2",
+      "latencyMs": 2515,
+      "promptTokens": 1491,
+      "completionTokens": 154,
+      "fallbackReason": null,
+      "callId": 760
+     },
+     "recall": {
+      "directions": [
+       "前端开发"
+      ],
+      "total": 421,
+      "pool": 60,
+      "recalled": 10,
+      "method": "vector",
+      "note": null
+     }
+    }
+   ]
+  },
+  "java": {
+   "skills": [
+    "Java",
+    "Microservices",
+    "MyBatis",
+    "MySQL",
+    "Nacos",
+    "Redis",
+    "Spring Boot",
+    "Spring Cloud"
+   ],
+   "runs": [
+    {
+     "ms": 6345,
+     "code": 200,
+     "items": [
+      {
+       "jobId": 1,
+       "title": "Java后端开发工程师",
+       "score": 95,
+       "reason": "同城杭州，技能完美匹配，经验符合，薪资契合度高。"
+      },
+      {
+       "jobId": 100,
+       "title": "Java后端开发",
+       "score": 85,
+       "reason": "技能高度匹配，经验符合，虽异地但薪资与发展吸引人。"
+      },
+      {
+       "jobId": 124,
+       "title": "Java后端开发工程师",
+       "score": 84,
+       "reason": "技能与经验高度匹配，薪资有竞争力，异地稍减分。"
+      },
+      {
+       "jobId": 154,
+       "title": "Java全栈开发工程师",
+       "score": 75,
+       "reason": "Java后端技能匹配，但需全栈能力，经验符合要求。"
+      },
+      {
+       "jobId": 132,
+       "title": "Java后端开发工程师",
+       "score": 70,
+       "reason": "技能匹配，但要求3-5年经验，候选人4年符合。"
+      },
+      {
+       "jobId": 148,
+       "title": "Java后端开发工程师",
+       "score": 68,
+       "reason": "技能匹配，经验符合，但要求3-5年，异地减分。"
+      },
+      {
+       "jobId": 140,
+       "title": "Java后端工程师",
+       "score": 65,
+       "reason": "技能匹配，但要求3-5年经验，异地且薪资稍低。"
+      },
+      {
+       "jobId": 116,
+       "title": "Java后端开发工程师",
+       "score": 60,
+       "reason": "技能匹配，但要求3-5年经验，异地且薪资偏低。"
+      }
+     ],
+     "aiMeta": {
+      "source": "MODEL",
+      "model": "glm-5.2",
+      "latencyMs": 3253,
+      "promptTokens": 1458,
+      "completionTokens": 339,
+      "fallbackReason": null,
+      "callId": 762
+     },
+     "recall": {
+      "directions": [
+       "后端开发"
+      ],
+      "total": 421,
+      "pool": 60,
+      "recalled": 10,
+      "method": "vector",
+      "note": null
+     }
+    },
+    {
+     "ms": 3137,
+     "code": 200,
+     "items": [
+      {
+       "jobId": 1,
+       "title": "Java后端开发工程师",
+       "score": 95,
+       "reason": "杭州同城，技能高度匹配，4年经验符合1-3年要求，薪资预期合适。"
+      },
+      {
+       "jobId": 100,
+       "title": "Java后端开发",
+       "score": 85,
+       "reason": "技能高度匹配，经验符合要求，但工作地在北京，存在异地差异。"
+      },
+      {
+       "jobId": 124,
+       "title": "Java后端开发工程师",
+       "score": 85,
+       "reason": "技能与经验匹配度高，有微服务经验优先，但城市在北京。"
+      },
+      {
+       "jobId": 154,
+       "title": "Java全栈开发工程师",
+       "score": 80,
+       "reason": "Java后端技能匹配，经验符合，但需全栈能力且城市在南京。"
+      },
+      {
+       "jobId": 132,
+       "title": "Java后端开发工程师",
+       "score": 75,
+       "reason": "技能匹配度高，4年经验符合3-5年要求，但城市在北京。"
+      }
+     ],
+     "aiMeta": {
+      "source": "MODEL",
+      "model": "glm-5.2",
+      "latencyMs": 2552,
+      "promptTokens": 1457,
+      "completionTokens": 159,
+      "fallbackReason": null,
+      "callId": 763
+     },
+     "recall": {
+      "directions": [
+       "后端开发"
+      ],
+      "total": 421,
+      "pool": 60,
+      "recalled": 10,
+      "method": "vector",
+      "note": null
+     }
+    }
+   ]
+  },
+  "test": {
+   "skills": [
+    "API Testing",
+    "CI/CD",
+    "JMeter",
+    "Performance Testing",
+    "Pytest",
+    "Python",
+    "Selenium"
+   ],
+   "runs": [
+    {
+     "ms": 5813,
+     "code": 200,
+     "items": [
+      {
+       "jobId": 17,
+       "title": "软件测试工程师(自动化)",
+       "score": 95,
+       "reason": "北京同城，1-3年经验与技能完美匹配Python、接口测试及JMeter。"
+      },
+      {
+       "jobId": 233,
+       "title": "测试工程师",
+       "score": 85,
+       "reason": "北京同城，经验符合，候选人具备Selenium、JMeter及API测试技能。"
+      },
+      {
+       "jobId": 28,
+       "title": "测试开发工程师",
+       "score": 80,
+       "reason": "技能高度匹配，但工作地在深圳，需考虑异地通勤或搬迁。"
+      },
+      {
+       "jobId": 4,
+       "title": "测试工程师",
+       "score": 75,
+       "reason": "技能匹配度高，但薪资偏低且在杭州，需考虑异地发展。"
+      }
+     ],
+     "aiMeta": {
+      "source": "MODEL",
+      "model": "glm-5.2",
+      "latencyMs": 2816,
+      "promptTokens": 1540,
+      "completionTokens": 184,
+      "fallbackReason": null,
+      "callId": 765
+     },
+     "recall": {
+      "directions": [
+       "测试"
+      ],
+      "total": 421,
+      "pool": 60,
+      "recalled": 10,
+      "method": "vector",
+      "note": null
+     }
+    },
+    {
+     "ms": 2482,
+     "code": 200,
+     "items": [
+      {
+       "jobId": 17,
+       "title": "软件测试工程师(自动化)",
+       "score": 95,
+       "reason": "北京，1-3年经验，技能高度匹配Python、自动化、接口及JMeter。"
+      },
+      {
+       "jobId": 28,
+       "title": "测试开发工程师",
+       "score": 85,
+       "reason": "深圳，经验与技能匹配，但城市不符，需考虑异地。"
+      },
+      {
+       "jobId": 233,
+       "title": "测试工程师",
+       "score": 80,
+       "reason": "北京，经验符合，掌握Selenium和JMeter，但偏Java。"
+      },
+      {
+       "jobId": 4,
+       "title": "测试工程师",
+       "score": 75,
+       "reason": "杭州，经验要求符合，技能匹配，但城市及薪资偏低。"
+      }
+     ],
+     "aiMeta": {
+      "source": "MODEL",
+      "model": "glm-5.2",
+      "latencyMs": 2102,
+      "promptTokens": 1541,
+      "completionTokens": 180,
+      "fallbackReason": null,
+      "callId": 766
+     },
+     "recall": {
+      "directions": [
+       "测试"
+      ],
+      "total": 421,
+      "pool": 60,
+      "recalled": 10,
+      "method": "vector",
+      "note": null
+     }
+    }
+   ]
+  },
+  "algo": {
+   "skills": [
+    "Deep Learning",
+    "Linux",
+    "Machine Learning",
+    "Natural Language Processing",
+    "Python",
+    "PyTorch",
+    "SQL"
+   ],
+   "runs": [
+    {
+     "ms": 4643,
+     "code": 200,
+     "items": [
+      {
+       "jobId": 5,
+       "title": "算法工程师(NLP方向)",
+       "score": 95,
+       "reason": "硕士且1-3年经验，技能匹配NLP、PyTorch与Python，岗位方向高度契合。"
+      },
+      {
+       "jobId": 11,
+       "title": "机器学习工程师",
+       "score": 90,
+       "reason": "学历与经验完全符合，候选人掌握Python、PyTorch及深度学习，匹配度高。"
+      },
+      {
+       "jobId": 221,
+       "title": "深度学习工程师",
+       "score": 85,
+       "reason": "硕士及3-5年经验要求接近，候选人具备深度学习与PyTorch经验，较为匹配。"
+      },
+      {
+       "jobId": 210,
+       "title": "深度学习算法工程师",
+       "score": 80,
+       "reason": "候选人具备深度学习与Python技能，但缺乏TensorFlow经验，综合较匹配。"
+      }
+     ],
+     "aiMeta": {
+      "source": "MODEL",
+      "model": "glm-5.2",
+      "latencyMs": 2268,
+      "promptTokens": 1553,
+      "completionTokens": 199,
+      "fallbackReason": null,
+      "callId": 768
+     },
+     "recall": {
+      "directions": [
+       "算法"
+      ],
+      "total": 421,
+      "pool": 60,
+      "recalled": 10,
+      "method": "vector",
+      "note": null
+     }
+    },
+    {
+     "ms": 4440,
+     "code": 200,
+     "items": [
+      {
+       "jobId": 5,
+       "title": "算法工程师(NLP方向)",
+       "score": 95,
+       "reason": "硕士AI专业，精通Python/PyTorch/NLP，高度匹配该岗位技能与经验要求。"
+      },
+      {
+       "jobId": 11,
+       "title": "机器学习工程师",
+       "score": 90,
+       "reason": "2年经验符合1-3年要求，Python/PyTorch/深度学习技能完全匹配。"
+      },
+      {
+       "jobId": 221,
+       "title": "深度学习工程师",
+       "score": 85,
+       "reason": "深度学习与PyTorch经验匹配，硕士学历及2年经验符合岗位基础要求。"
+      },
+      {
+       "jobId": 210,
+       "title": "深度学习算法工程师",
+       "score": 82,
+       "reason": "AI硕士背景与深度学习经验高度匹配，但缺乏TensorFlow使用经验。"
+      },
+      {
+       "jobId": 205,
+       "title": "机器学习工程师",
+       "score": 78,
+       "reason": "机器学习与Python经验匹配，但要求3-5年经验且需TensorFlow。"
+      },
+      {
+       "jobId": 197,
+       "title": "机器学习工程师",
+       "score": 75,
+       "reason": "Python与机器学习背景契合，但要求3-5年经验且需TensorFlow。"
+      },
+      {
+       "jobId": 229,
+       "title": "机器学习工程师",
+       "score": 72,
+       "reason": "算法背景匹配，但要求3-5年经验，且候选人缺乏TensorFlow经验。"
+      }
+     ],
+     "aiMeta": {
+      "source": "MODEL",
+      "model": "glm-5.2",
+      "latencyMs": 4053,
+      "promptTokens": 1552,
+      "completionTokens": 329,
+      "fallbackReason": null,
+      "callId": 769
+     },
+     "recall": {
+      "directions": [
+       "算法"
+      ],
+      "total": 421,
+      "pool": 60,
+      "recalled": 10,
+      "method": "vector",
+      "note": null
+     }
+    }
+   ]
+  },
+  "mixed": {
+   "skills": [
+    "Go",
+    "JavaScript",
+    "Kubernetes",
+    "Machine Learning",
+    "MySQL",
+    "Spring Boot"
+   ],
+   "runs": [
+    {
+     "ms": 3034,
+     "code": 200,
+     "items": [
+      {
+       "jobId": 20,
+       "title": "Go后端开发工程师",
+       "score": 90,
+       "reason": "深圳Go后端岗，本科1-3年经验匹配，候选人掌握Go、MySQL及微服务相关技能。"
+      },
+      {
+       "jobId": 1,
+       "title": "Java后端开发工程师",
+       "score": 75,
+       "reason": "Java后端岗，候选人具备Spring Boot和MySQL经验，虽在异地但技能契合度高。"
+      },
+      {
+       "jobId": 154,
+       "title": "Java全栈开发工程师",
+       "score": 70,
+       "reason": "Java全栈岗，候选人具备Spring Boot、MySQL及JS经验，符合全栈开发基础要求。"
+      }
+     ],
+     "aiMeta": {
+      "source": "MODEL",
+      "model": "glm-5.2",
+      "latencyMs": 2239,
+      "promptTokens": 1539,
+      "completionTokens": 112,
+      "fallbackReason": null,
+      "callId": 771
+     },
+     "recall": {
+      "directions": [
+       "后端开发",
+       "前端开发",
+       "算法"
+      ],
+      "total": 421,
+      "pool": 60,
+      "recalled": 10,
+      "method": "vector",
+      "note": null
+     }
+    },
+    {
+     "ms": 2554,
+     "code": 200,
+     "items": [
+      {
+       "jobId": 20,
+       "title": "Go后端开发工程师",
+       "score": 95,
+       "reason": "深圳Go后端岗，3年经验符合，技能匹配Go、MySQL、微服务。"
+      },
+      {
+       "jobId": 1,
+       "title": "Java后端开发工程师",
+       "score": 85,
+       "reason": "深圳Java后端岗，技能匹配MySQL和Spring Boot，1-3年经验符合。"
+      },
+      {
+       "jobId": 132,
+       "title": "Java后端开发工程师",
+       "score": 80,
+       "reason": "Java后端岗，技能匹配MySQL和Spring Boot，3-5年经验符合。"
+      },
+      {
+       "jobId": 154,
+       "title": "Java全栈开发工程师",
+       "score": 75,
+       "reason": "Java全栈岗，技能匹配MySQL、Spring Boot和JavaScript，经验符合。"
+      }
+     ],
+     "aiMeta": {
+      "source": "MODEL",
+      "model": "glm-5.2",
+      "latencyMs": 2145,
+      "promptTokens": 1539,
+      "completionTokens": 132,
+      "fallbackReason": null,
+      "callId": 772
+     },
+     "recall": {
+      "directions": [
+       "后端开发",
+       "前端开发",
+       "算法"
+      ],
+      "total": 421,
+      "pool": 60,
+      "recalled": 10,
+      "method": "vector",
+      "note": null
+     }
+    }
+   ]
+  }
+ }
+}

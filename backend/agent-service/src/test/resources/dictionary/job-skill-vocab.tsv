@@ -1,0 +1,631 @@
+93	Python
+52	Docker
+51	SQL
+49	JavaScript
+48	Java
+47	Git
+42	MySQL
+36	Linux
+32	React
+31	Machine Learning
+28	Kubernetes
+25	Jenkins
+24	Go
+24	Redis
+22	Deep Learning
+22	RESTful API
+22	TensorFlow
+21	Golang
+19	CSS
+18	C++
+18	HTML
+17	Kafka
+17	PostgreSQL
+16	Django
+16	Selenium
+15	Figma
+15	HTML5
+15	Node.js
+14	CSS3
+14	Spark
+13	C/C++
+13	Sketch
+13	Tableau
+13	Vue.js
+12	Ansible
+12	Hadoop
+12	Spring Boot
+11	AWS
+11	CI/CD
+11	Data Analysis
+11	JMeter
+11	R
+11	TypeScript
+11	Vue
+10	Angular
+10	Oracle
+10	Redux
+9	Android
+9	C#
+9	Excel
+9	Microservices
+9	Natural Language Processing
+9	Shell
+9	Spring
+8	Computer Vision
+8	Flask
+8	iOS
+8	React Native
+8	RESTful
+8	User Research
+7	深度学习
+7	Big Data
+7	Cloud Computing
+7	Express
+7	Hive
+7	Keras
+7	Nagios
+7	Neural Networks
+7	OpenCV
+7	Puppet
+7	PyTorch
+7	Webpack
+6	Image Processing
+6	Interaction Design
+6	MongoDB
+6	NLP
+6	Project Management
+6	Prometheus
+6	Spring Cloud
+6	Swift
+6	Terraform
+6	UI/UX Design
+5	机器学习
+5	数据分析
+5	Adobe XD
+5	Agile
+5	API Testing
+5	Appium
+5	Azure
+5	C
+5	Flink
+5	Flutter
+5	Kotlin
+5	NoSQL
+5	Objective-C
+5	User Experience
+4	大模型
+4	数据挖掘
+4	微服务
+4	项目管理
+4	Android SDK
+4	Animation
+4	Axure
+4	Backup
+4	Bug Tracking
+4	Celery
+4	Convolutional Networks
+4	DApp
+4	Dart
+4	Data Mining
+4	Ethereum
+4	ETL
+4	iOS SDK
+4	IoT
+4	LoadRunner
+4	MQTT
+4	Networking
+4	NLTK
+4	Photoshop
+4	Power BI
+4	Product Strategy
+4	Prototyping
+4	Recovery
+4	Research
+4	RTOS
+4	Scripting
+4	SIEM
+4	TCP/IP
+4	TestNG
+4	UI/UX
+4	Windows
+4	Wireframing
+4	Zookeeper
+3	产品设计
+3	分布式
+3	架构设计
+3	接口测试
+3	用户研究
+3	自动化测试
+3	Automation
+3	Big Data Technologies
+3	Blockchain
+3	Bootstrap
+3	Business Intelligence
+3	Continuous Integration
+3	Customer Support
+3	Data Visualization
+3	Debugging
+3	Documentation
+3	embedded systems
+3	Embedded Systems
+3	GCP
+3	Gin
+3	Grafana
+3	Gulp
+3	Illustrator
+3	iOS/Android
+3	Kali Linux
+3	Market Analysis
+3	Market Research
+3	Network Protocols
+3	Nginx
+3	Problem Solving
+3	Recommendation Systems
+3	Recurrent Networks
+3	Research Methodology
+3	REST API
+3	Spacy
+3	SQLite
+3	Storm
+3	System Architecture
+3	Team Leadership
+3	Test Automation
+3	Unity
+3	Usability Testing
+3	Web性能优化
+3	Zabbix
+2	.NET
+2	传感器
+2	功能测试
+2	技术支持
+2	嵌入式
+2	驱动程序
+2	缺陷管理
+2	数据仓库
+2	数据可视化
+2	数据清洗
+2	团队管理
+2	网络协议
+2	物联网
+2	需求分析
+2	移动端
+2	硬件调试
+2	游戏开发
+2	原型设计
+2	云计算
+2	质量管理
+2	Analytics
+2	API
+2	ARM
+2	Automation Testing
+2	Babel
+2	Bash
+2	Burp Suite
+2	CloudFormation
+2	Compliance
+2	Core Data
+2	Cryptography
+2	Customer Service
+2	Data Modeling
+2	debugging
+2	Debugging Tools
+2	Element UI
+2	ELK Stack
+2	etcd
+2	firewalls
+2	Game Design
+2	Game Testing
+2	Hibernate
+2	IDS
+2	iOS/Android Design
+2	ITIL
+2	Jira
+2	JIRA
+2	jQuery
+2	Lighthouse
+2	Linux内核
+2	Log Analysis
+2	Logstash
+2	Manual Testing
+2	Material Design
+2	Metasploit
+2	microcontroller
+2	Native Modules
+2	OpenGL
+2	PCB Design
+2	Performance Optimization
+2	Performance Testing
+2	Product Management
+2	project management
+2	RAG
+2	Recommender Systems
+2	RESTful APIs
+2	risk management
+2	Risk Management
+2	scikit-learn
+2	Scikit-learn
+2	Scrum
+2	Security
+2	Service Mesh
+2	Shader
+2	Shell Script
+2	Smart Contract
+2	software development
+2	Solidity
+2	Statistical Analysis
+2	Statistics
+2	STM32
+2	SwiftUI
+2	System Design
+2	Team Collaboration
+2	Test Management
+2	Text Mining
+2	Troubleshooting
+2	UIKit
+2	uni-app
+2	Virtualization
+2	Web安全
+2	Windows/Linux
+1	3D
+1	备份恢复
+1	边缘计算
+1	编译器
+1	编译原理
+1	部署
+1	操作系统
+1	产品规划
+1	传感器接口
+1	存储引擎
+1	单片机
+1	等保
+1	电路设计
+1	电子元件
+1	多线程
+1	防火墙
+1	风险评估
+1	高并发
+1	沟通协调
+1	合规
+1	基础扎实
+1	计算机视觉
+1	监控
+1	交互设计
+1	客户沟通
+1	跨平台
+1	领导力
+1	漏洞挖掘
+1	路由交换
+1	前端工程化
+1	区块链
+1	驱动开发
+1	缺陷报告
+1	入侵检测
+1	软件测试
+1	设备树
+1	渗透测试
+1	市场分析
+1	视觉设计
+1	数仓建模
+1	数据库内核
+1	数据库优化
+1	通信技术
+1	通信协议
+1	图形学
+1	团队领导
+1	团队协作
+1	推荐系统
+1	网络安全
+1	网络编程
+1	微调
+1	问题排查
+1	物联网协议
+1	系统调试
+1	向量数据库
+1	小程序
+1	信号处理
+1	信息安全
+1	性能优化
+1	虚拟化
+1	业务理解
+1	以太坊
+1	硬件接口
+1	游戏测试
+1	语音识别
+1	云服务
+1	智能合约
+1	Adobe Creative Suite
+1	agile
+1	Agile Development
+1	Agile Methodology
+1	AI
+1	AI产品
+1	Algorithm Optimization
+1	Algorithms
+1	Analog and Digital Design
+1	Android Design
+1	Android/iOS testing
+1	Apache
+1	App Store Optimization
+1	ArkTS
+1	Audio Processing
+1	audit
+1	automation
+1	Automation Tools
+1	Axios
+1	B2B
+1	Backup and Recovery
+1	Basic Networking
+1	Basic Testing
+1	BI
+1	Blockchain Security
+1	Budgeting
+1	buffer overflow
+1	Bug Fixing
+1	bug tracking
+1	Bugzilla
+1	Business Analysis
+1	Business Continuity
+1	Business Modeling
+1	Category Management
+1	CCNP
+1	Chef
+1	Cisco
+1	Cloud
+1	cloud integration
+1	Cloud Native
+1	Cloud Security
+1	CloudWatch
+1	CocoaPods
+1	Code Generation
+1	code review
+1	communication
+1	Communication
+1	Communication Skills
+1	Community Management
+1	Compiler Maintenance
+1	Compiler Testing
+1	Compiler Theory
+1	compliance
+1	compliance training
+1	Confluence
+1	Consultation
+1	Cross-platform Products
+1	Customer Success
+1	D3.js
+1	Dart UI
+1	Data Governance
+1	Data Storytelling
+1	Data Structures
+1	Database
+1	Database Administration
+1	Database Architecture
+1	Database Design
+1	DB2
+1	DBA
+1	Deep Learning Frameworks
+1	Deep Learning Research
+1	defect management
+1	Design Thinking
+1	Device Drivers
+1	DevOps文化
+1	DHCP
+1	DirectX
+1	Distributed Systems
+1	DNS
+1	driver development
+1	Driver Development
+1	Driver Testing
+1	E-commerce
+1	E-commerce Strategy
+1	Electronics
+1	Embedded Linux
+1	Engine Architecture
+1	Event Planning
+1	FastAPI
+1	Feature Development
+1	Financial knowledge
+1	Financial Modeling
+1	Financial Technology
+1	Firebase
+1	Firewalls
+1	firmware development
+1	FPGA
+1	FreeRTOS
+1	Fuzzing
+1	Game Development
+1	Game Logic
+1	Game Physics
+1	Game Server
+1	GIN
+1	GitLab
+1	Google Analytics
+1	Google Cloud
+1	governance
+1	Gzip
+1	Hardware Design
+1	hardware interaction
+1	Hardware Product
+1	Hardware Troubleshooting
+1	HarmonyOS
+1	HBase
+1	HDFS
+1	HTTP
+1	IDS/IPS
+1	Incident Handling
+1	incident response
+1	Incident Response
+1	innovation
+1	Instruments
+1	InVision
+1	iOS Design
+1	iOS/Android Development
+1	IPv6
+1	ISO 27001
+1	ISO Standards
+1	IT Infrastructure
+1	IT Support
+1	Jest
+1	Jetpack
+1	Juniper
+1	Kernel Development
+1	kernel module
+1	LAN
+1	LangChain
+1	Linting
+1	Linux kernel
+1	Linux Kernel
+1	LLM
+1	LLVM
+1	log analysis
+1	malware analysis
+1	Malware Analysis
+1	Market Trends
+1	Maven
+1	MCU
+1	Microcontroller
+1	MLlib
+1	MMO
+1	Mobile App
+1	Mobile UX
+1	Model Optimization
+1	Monitoring
+1	Monitoring Tools
+1	Multi-threading
+1	MyBatis
+1	Native Components
+1	NestJS
+1	network administration
+1	Network Security
+1	Network Troubleshooting
+1	Neural Network
+1	NPM
+1	npm/yarn
+1	OpenStack
+1	OWASP
+1	Packet Analysis
+1	PageSpeed Insights
+1	Parsing
+1	PCB design
+1	PCB设计
+1	penetration testing
+1	Performance Analysis
+1	Performance API
+1	Performance Tuning
+1	Postman
+1	presentation skills
+1	Process Improvement
+1	product management
+1	Product Planning
+1	Product Testing
+1	Profiler
+1	Project Coordination
+1	Project management
+1	project planning
+1	Provider
+1	QA Process
+1	QoS
+1	QTP
+1	Quality assurance
+1	Quality Assurance
+1	Quality Control
+1	Reinforcement Learning
+1	Rendering
+1	Reporting
+1	Requirement Analysis
+1	Requirements Gathering
+1	research methodologies
+1	Rest API
+1	reverse engineering
+1	risk assessment
+1	Risk Assessment
+1	roadmaps
+1	Routing
+1	SaaS Product Management
+1	Schematic
+1	Schematic Capture
+1	Scikit-Learn
+1	scripting
+1	SDN
+1	Security Algorithms
+1	security awareness
+1	security features
+1	Security Fundamentals
+1	Security Information Analysis
+1	Security Intelligence
+1	security monitoring
+1	security policies
+1	Security Policy
+1	security research
+1	security strategy
+1	Sentiment Analysis
+1	Server Management
+1	Social Engineering
+1	software architecture
+1	software development lifecycle
+1	Software Troubleshooting
+1	spaCy
+1	Speech Recognition
+1	Spring MVC
+1	SPSS
+1	SQL injection
+1	stakeholder engagement
+1	STL
+1	strategic planning
+1	Switching
+1	System Administration
+1	System Analysis
+1	system monitoring
+1	System Monitoring
+1	System Support
+1	System Troubleshooting
+1	team leadership
+1	team management
+1	technical leadership
+1	technology leadership
+1	TensorRT
+1	Test Case Writing
+1	Test Cases
+1	Test management
+1	Test Plan
+1	Testing
+1	TestLink
+1	TestRail
+1	Threat Hunting
+1	threat intelligence
+1	training development
+1	Transformer
+1	UE5
+1	UGUI
+1	UI
+1	UI/UX Best Practices
+1	UI/UX Strategy
+1	UI/UX Theory
+1	UI/UX设计
+1	UI设计
+1	UIAutomator
+1	Unity UI
+1	Unix/Linux
+1	User Acquisition
+1	User Journey Mapping
+1	user stories
+1	UX Design
+1	UX Management
+1	UX Research
+1	UX Strategy
+1	UX/UI Design
+1	VLAN
+1	Vuex
+1	Vulkan
+1	vulnerability assessment
+1	Vulnerability Assessment
+1	Vulnerability Management
+1	WAN
+1	Web
+1	Web App Security
+1	Wireframe
+1	wireless communication
+1	Wireshark
+1	Xcode
+1	XSS
+1	YARN

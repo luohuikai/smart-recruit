@@ -1,0 +1,39 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: gateway
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 127.0.0.1:8848
+        ip: 127.0.0.1
+    gateway:
+      routes:
+        - id: user-service
+          uri: lb://user-service
+          predicates:
+            - Path=/api/user/**
+          filters:
+            - StripPrefix=1
+        # agent-service 只提供内部 AI 接口，由 biz-service 通过 Feign 调用，不对前端开放。
+        # 需要对前端开放的接口（如后续的智能对话）应使用更窄的路径单独配置路由。
+        - id: biz-service
+          uri: lb://biz-service
+          predicates:
+            - Path=/api/biz/**
+          filters:
+            - StripPrefix=1
+      globalcors:
+        add-to-simple-url-handler-mapping: true
+        cors-configurations:
+          '[/**]':
+            allowedOriginPatterns: "*"
+            allowedMethods: "*"
+            allowedHeaders: "*"
+            allowCredentials: true
+
+# 部署时通过环境变量 JWT_SECRET 覆盖，不要沿用这里的开发默认值
+jwt:
+  secret: ${JWT_SECRET:recruit-system-jwt-secret-key-2026-smart-recruitment-platform}

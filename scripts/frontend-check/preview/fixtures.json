@@ -1,0 +1,1275 @@
+{
+ "jobs": [
+  {
+   "id": 1,
+   "city": "杭州",
+   "title": "Java后端开发工程师",
+   "skills": "Java,Spring Boot,Spring Cloud,MySQL,Redis,微服务",
+   "status": "PUBLISHED",
+   "jobType": "全职",
+   "category": "后端开发",
+   "hrUserId": 2,
+   "keywords": [
+    "Java",
+    "Spring Boot",
+    "Spring Cloud",
+    "MySQL",
+    "Redis",
+    "微服务",
+    "后端开发"
+   ],
+   "companyId": 1,
+   "createdAt": "2026-12-23T15:37:32",
+   "headcount": 3,
+   "salaryMax": 20,
+   "salaryMin": 12,
+   "viewCount": 61,
+   "highlights": [
+    "招聘SaaS平台开发",
+    "微服务架构设计",
+    "核心业务模块设计",
+    "系统高可用保障"
+   ],
+   "lookingFor": "你应具备本科及以上学历，计算机相关专业背景，1-3年Java开发经验。希望你熟练掌握Java基础、Spring Boot、Spring Cloud微服务框架，熟悉MySQL、Redis，具备数据库设计与优化能力。",
+   "companyCity": "杭州",
+   "companyName": "星辰科技有限公司",
+   "description": "负责公司招聘 SaaS 平台后端服务的设计与开发；参与微服务架构搭建与优化；负责核心业务模块的接口设计与数据库设计；保障系统的高可用与高性能。",
+   "companyScale": "100-500人",
+   "detailSource": "MODEL",
+   "educationReq": "本科",
+   "requirements": "1. 本科及以上学历，计算机相关专业，1-3年Java开发经验；\n2. 熟练掌握 Java 基础、Spring Boot、Spring Cloud 微服务框架；\n3. 熟悉 MySQL、Redis，具备数据库设计与优化能力；\n4. 有良好的编码习惯和团队沟通能力。",
+   "experienceReq": "1-3年",
+   "companyAddress": "杭州市西湖区文三路 100 号",
+   "companyIndustry": "互联网",
+   "responsibilities": [
+    "负责招聘SaaS平台后端服务设计开发",
+    "参与微服务架构搭建与优化",
+    "负责核心业务模块接口设计",
+    "负责数据库设计",
+    "保障系统高可用与高性能"
+   ],
+   "companyDescription": "星辰科技有限公司专注于企业级 SaaS 与智能招聘解决方案，核心产品覆盖人力资源数字化、智能匹配与 AI 面试评估等场景，致力于用技术提升招聘效率。"
+  },
+  {
+   "id": 458,
+   "city": "深圳",
+   "title": "技术总监",
+   "skills": "strategic planning, technology leadership, innovation, software architecture, team management",
+   "status": "PUBLISHED",
+   "jobType": "全职",
+   "category": "技术管理",
+   "hrUserId": 2,
+   "keywords": [
+    "技术战略",
+    "技术领导力",
+    "创新",
+    "软件架构",
+    "团队管理",
+    "战略规划",
+    "技术质量",
+    "预算管理"
+   ],
+   "companyId": 1,
+   "createdAt": "2026-12-12T11:27:35",
+   "headcount": 5,
+   "salaryMax": 40,
+   "salaryMin": 30,
+   "viewCount": 338,
+   "highlights": [
+    "制定技术战略",
+    "领导高级工程师团队",
+    "创新实施新技术",
+    "确保技术质量合规",
+    "管理技术预算资源"
+   ],
+   "lookingFor": "你拥有计算机科学或相关领域博士学位，具备技术领导力的成功经验。希望你精通软件架构与设计，具备出色的战略规划与决策能力，以及强大的领导力和沟通能力。",
+   "companyCity": "杭州",
+   "companyName": "星辰科技有限公司",
+   "description": "Develop and execute the technology strategy；Lead a team of senior engineers；Innovate and implement new technologies；Ensure technical quality and compliance；Oversee technology budget and resource allocation。",
+   "companyScale": "100-500人",
+   "detailSource": "MODEL",
+   "educationReq": "博士",
+   "requirements": "Proven track record in technology leadership；Doctorate degree in Computer Science or related field；Extensive experience in software architecture and design；Excellent strategic planning and decision-making skills；Strong leadership and communication abilities。",
+   "experienceReq": "不限",
+   "companyAddress": "杭州市西湖区文三路 100 号",
+   "companyIndustry": "互联网",
+   "responsibilities": [
+    "制定并执行技术战略",
+    "领导高级工程师团队",
+    "创新并实施新技术",
+    "确保技术质量与合规",
+    "监督技术预算与资源分配"
+   ],
+   "companyDescription": "星辰科技有限公司专注于企业级 SaaS 与智能招聘解决方案，核心产品覆盖人力资源数字化、智能匹配与 AI 面试评估等场景，致力于用技术提升招聘效率。"
+  },
+  {
+   "id": 5,
+   "city": "上海",
+   "title": "算法工程师(NLP方向)",
+   "skills": "Python,NLP,大模型,深度学习,PyTorch",
+   "status": "PUBLISHED",
+   "jobType": "全职",
+   "category": "算法",
+   "hrUserId": 3,
+   "keywords": [
+    "NLP",
+    "大模型",
+    "深度学习",
+    "PyTorch",
+    "文本分类",
+    "信息抽取",
+    "RAG",
+    "模型评测"
+   ],
+   "companyId": 2,
+   "createdAt": "2026-12-23T15:37:32",
+   "headcount": 2,
+   "salaryMax": 30,
+   "salaryMin": 18,
+   "viewCount": 48,
+   "highlights": [
+    "AI面试评估系统",
+    "大模型提示词工程",
+    "简历智能解析",
+    "岗位智能匹配"
+   ],
+   "lookingFor": "你应该是硕士及以上学历，计算机或人工智能相关专业。希望你熟悉Python与PyTorch，有NLP或大模型应用经验，具备良好的问题拆解与学习能力。",
+   "companyCity": "上海",
+   "companyName": "云启网络技术有限公司",
+   "description": "负责人工智能面试评估系统的算法研发；包括简历解析、岗位智能匹配、大模型提示词工程与效果优化；参与模型评测与上线部署。",
+   "companyScale": "50-100人",
+   "detailSource": "MODEL",
+   "educationReq": "硕士",
+   "requirements": "1. 硕士及以上学历，计算机、人工智能相关专业；\n2. 熟悉 Python 与 PyTorch，有 NLP 或大模型应用经验；\n3. 有文本分类、信息抽取、RAG 等项目经验者优先；\n4. 具备良好的问题拆解与学习能力。",
+   "experienceReq": "1-3年",
+   "companyAddress": "上海市浦东新区张江路 88 号",
+   "companyIndustry": "企业服务",
+   "responsibilities": [
+    "负责AI面试评估系统的算法研发",
+    "进行简历解析与岗位智能匹配",
+    "优化大模型提示词效果",
+    "参与模型评测与上线部署"
+   ],
+   "companyDescription": "云启网络是一家以云计算和大模型应用为核心的企业服务公司，提供智能客服、知识库问答、招聘 AI 助手等解决方案。"
+  },
+  {
+   "id": 449,
+   "city": "上海",
+   "title": "区块链应用开发工程师",
+   "skills": "JavaScript, React, Blockchain, Ethereum, DApp",
+   "status": "PUBLISHED",
+   "jobType": "全职",
+   "category": "区块链",
+   "hrUserId": 3,
+   "keywords": [
+    "区块链",
+    "JavaScript",
+    "React",
+    "Ethereum",
+    "DApp",
+    "应用开发"
+   ],
+   "companyId": 2,
+   "createdAt": "2026-12-25T07:35:47",
+   "headcount": 4,
+   "salaryMax": 40,
+   "salaryMin": 20,
+   "viewCount": 21,
+   "highlights": [
+    "区块链应用开发",
+    "JavaScript React技术栈",
+    "DApp开发经验",
+    "Ethereum平台应用"
+   ],
+   "lookingFor": "你应具备计算机科学或相关专业背景，熟悉JavaScript和React技术，有区块链开发经验。我们希望你能够参与区块链应用的设计与实现工作。",
+   "companyCity": "上海",
+   "companyName": "云启网络技术有限公司",
+   "description": "设计并实现区块链应用；参与项目需求分析。",
+   "companyScale": "50-100人",
+   "detailSource": "MODEL",
+   "educationReq": "本科",
+   "requirements": "计算机科学或相关专业背景；熟悉JavaScript和React；有区块链开发经验。",
+   "experienceReq": "1-3年",
+   "companyAddress": "上海市浦东新区张江路 88 号",
+   "companyIndustry": "企业服务",
+   "responsibilities": [
+    "设计并实现区块链应用",
+    "参与项目需求分析"
+   ],
+   "companyDescription": "云启网络是一家以云计算和大模型应用为核心的企业服务公司，提供智能客服、知识库问答、招聘 AI 助手等解决方案。"
+  },
+  {
+   "id": 9,
+   "city": "北京",
+   "title": "C++开发工程师",
+   "skills": "C++,STL,Linux,多线程,网络编程",
+   "status": "PUBLISHED",
+   "jobType": "全职",
+   "category": "后端开发",
+   "hrUserId": 6,
+   "keywords": [
+    "C++",
+    "AI推理引擎",
+    "高性能计算",
+    "Linux",
+    "多线程",
+    "网络编程",
+    "内存管理",
+    "性能优化"
+   ],
+   "companyId": 3,
+   "createdAt": "2026-12-23T16:35:58",
+   "headcount": 2,
+   "salaryMax": 35,
+   "salaryMin": 20,
+   "viewCount": 41,
+   "highlights": [
+    "AI推理引擎开发",
+    "高性能计算模块",
+    "内存管理优化",
+    "模型部署配合"
+   ],
+   "lookingFor": "你应具备本科及以上学历，计算机相关专业背景，拥有1-3年C++开发经验。希望你熟练掌握C++11/17、STL、多线程与网络编程，熟悉Linux开发环境。",
+   "companyCity": "北京",
+   "companyName": "智算未来科技有限公司",
+   "description": "负责 AI 推理引擎与高性能计算模块的 C++ 开发；参与内存管理、并发调度与性能优化；配合算法团队完成模型部署。",
+   "companyScale": "200-1000人",
+   "detailSource": "MODEL",
+   "educationReq": "本科",
+   "requirements": "1. 本科及以上学历，计算机相关专业，1-3年 C++ 开发经验；\n2. 熟练掌握 C++11/17、STL、多线程与网络编程；\n3. 熟悉 Linux 开发环境，有性能分析工具使用经验者优先。",
+   "experienceReq": "1-3年",
+   "companyAddress": "北京市海淀区中关村大街 27 号",
+   "companyIndustry": "人工智能/大模型",
+   "responsibilities": [
+    "负责AI推理引擎的C++开发",
+    "参与内存管理与并发调度",
+    "配合算法团队完成模型部署"
+   ],
+   "companyDescription": "智算未来科技专注于大模型与人工智能技术研发，业务覆盖智能问答、计算机视觉、语音识别与 AI 应用平台，致力于将前沿算法落地到企业级场景。"
+  },
+  {
+   "id": 440,
+   "city": "杭州",
+   "title": "全栈前端工程师",
+   "skills": "HTML5, CSS3, JavaScript, jQuery, Bootstrap",
+   "status": "PUBLISHED",
+   "jobType": "全职",
+   "category": "全栈开发",
+   "hrUserId": 6,
+   "keywords": [
+    "HTML5",
+    "CSS3",
+    "JavaScript",
+    "jQuery",
+    "Bootstrap",
+    "前端优化"
+   ],
+   "companyId": 3,
+   "createdAt": "2026-11-21T07:29:41",
+   "headcount": 2,
+   "salaryMax": 28,
+   "salaryMin": 16,
+   "viewCount": 322,
+   "highlights": [
+    "前端页面设计与实现",
+    "优化页面性能和用户体验",
+    "参与前端框架设计",
+    "编写前端测试用例"
+   ],
+   "lookingFor": "你是计算机相关专业本科及以上学历，熟悉主流前端技术栈，有良好的编程习惯和团队协作精神。有前端优化经验者优先。",
+   "companyCity": "北京",
+   "companyName": "智算未来科技有限公司",
+   "description": "负责前端页面设计与实现；优化页面性能和用户体验；与后端工程师协作；参与前端框架的设计和实现；编写前端测试用例。",
+   "companyScale": "200-1000人",
+   "detailSource": "MODEL",
+   "educationReq": "本科",
+   "requirements": "计算机相关专业本科及以上学历；熟悉主流前端技术栈；有良好的编程习惯和团队协作精神；有前端优化经验者优先。",
+   "experienceReq": "1-3年",
+   "companyAddress": "北京市海淀区中关村大街 27 号",
+   "companyIndustry": "人工智能/大模型",
+   "responsibilities": [
+    "负责前端页面设计与实现",
+    "优化页面性能和用户体验",
+    "与后端工程师协作",
+    "参与前端框架的设计和实现",
+    "编写前端测试用例"
+   ],
+   "companyDescription": "智算未来科技专注于大模型与人工智能技术研发，业务覆盖智能问答、计算机视觉、语音识别与 AI 应用平台，致力于将前沿算法落地到企业级场景。"
+  },
+  {
+   "id": 21,
+   "city": "深圳",
+   "title": "全栈开发工程师",
+   "skills": "Vue,Node.js,TypeScript,MySQL,Redis",
+   "status": "PUBLISHED",
+   "jobType": "全职",
+   "category": "全栈开发",
+   "hrUserId": 7,
+   "keywords": [
+    "Vue",
+    "Node.js",
+    "TypeScript",
+    "MySQL",
+    "Redis",
+    "全栈开发",
+    "管理平台"
+   ],
+   "companyId": 4,
+   "createdAt": "2026-12-23T16:35:58",
+   "headcount": 2,
+   "salaryMax": 25,
+   "salaryMin": 15,
+   "viewCount": 36,
+   "highlights": [
+    "内部管理平台开发",
+    "Vue全栈技术栈",
+    "参与需求分析设计"
+   ],
+   "lookingFor": "你应具备本科及以上学历，1-3年全栈或前后端开发经验。希望你熟悉Vue、Node.js、TypeScript与MySQL，具备独立完成模块开发的能力。",
+   "companyCity": "深圳",
+   "companyName": "深蓝云科技有限公司",
+   "description": "负责内部管理平台的全栈开发；前端使用 Vue，后端使用 Node.js；参与需求分析与技术方案设计。",
+   "companyScale": "500-1000人",
+   "detailSource": "MODEL",
+   "educationReq": "本科",
+   "requirements": "1. 本科及以上学历，1-3年全栈或前后端开发经验；\n2. 熟悉 Vue、Node.js、TypeScript 与 MySQL；\n3. 具备独立完成模块开发的能力。",
+   "experienceReq": "1-3年",
+   "companyAddress": "深圳市南山区科技园科苑路 15 号",
+   "companyIndustry": "云计算/大数据",
+   "responsibilities": [
+    "负责内部管理平台的全栈开发",
+    "使用Vue进行前端开发",
+    "使用Node.js进行后端开发",
+    "参与需求分析与技术方案设计"
+   ],
+   "companyDescription": "深蓝云科技提供云计算基础设施、大数据平台与数据智能解决方案，服务金融、零售、政务等行业客户，拥有自研分布式存储与数据库产品。"
+  },
+  {
+   "id": 455,
+   "city": "杭州",
+   "title": "网络技术支持",
+   "skills": "WAN, LAN, Network Troubleshooting, TCP/IP, DNS, DHCP",
+   "status": "PUBLISHED",
+   "jobType": "全职",
+   "category": "网络工程",
+   "hrUserId": 7,
+   "keywords": [
+    "网络技术支持",
+    "WAN",
+    "LAN",
+    "Network Troubleshooting",
+    "TCP/IP",
+    "技术支持"
+   ],
+   "companyId": 4,
+   "createdAt": "2026-10-29T17:12:17",
+   "headcount": 5,
+   "salaryMax": 8,
+   "salaryMin": 5,
+   "viewCount": 300,
+   "highlights": [
+    "网络故障排查专家",
+    "网络设备配置管理",
+    "网络事件分析记录",
+    "技术支持服务"
+   ],
+   "lookingFor": "你应该是计算机网络或相关专业本科及以上学历，具备良好的网络知识基础。希望你拥有良好的客户服务意识，能够快速学习和适应新技术。",
+   "companyCity": "深圳",
+   "companyName": "深蓝云科技有限公司",
+   "description": "协助网络故障排查；提供网络技术支持服务；协助进行网络设备安装与配置；记录和分析网络事件。",
+   "companyScale": "500-1000人",
+   "detailSource": "MODEL",
+   "educationReq": "本科",
+   "requirements": "计算机网络或相关专业本科及以上学历；良好的网络知识基础；具备良好的客户服务意识；能够快速学习和适应新技术。",
+   "experienceReq": "应届",
+   "companyAddress": "深圳市南山区科技园科苑路 15 号",
+   "companyIndustry": "云计算/大数据",
+   "responsibilities": [
+    "协助网络故障排查",
+    "提供网络技术支持服务",
+    "协助进行网络设备安装",
+    "协助进行网络设备配置",
+    "记录和分析网络事件"
+   ],
+   "companyDescription": "深蓝云科技提供云计算基础设施、大数据平台与数据智能解决方案，服务金融、零售、政务等行业客户，拥有自研分布式存储与数据库产品。"
+  },
+  {
+   "id": 38,
+   "city": "广州",
+   "title": "Android开发工程师",
+   "skills": "Kotlin,Java,Android,Jetpack,UI",
+   "status": "PUBLISHED",
+   "jobType": "全职",
+   "category": "移动端",
+   "hrUserId": 8,
+   "keywords": [
+    "Android",
+    "Kotlin",
+    "Java",
+    "Jetpack",
+    "UI",
+    "手游",
+    "架构优化",
+    "性能调优"
+   ],
+   "companyId": 5,
+   "createdAt": "2026-12-23T16:35:58",
+   "headcount": 2,
+   "salaryMax": 25,
+   "salaryMin": 15,
+   "viewCount": 40,
+   "highlights": [
+    "手游助手与社区App开发",
+    "Android端架构优化",
+    "性能调优与Crash治理",
+    "Jetpack组件应用"
+   ],
+   "lookingFor": "你应具备本科及以上学历，1-3年Android开发经验。熟练掌握Kotlin/Java，熟悉Jetpack组件与常见架构模式，有性能优化、Crash治理经验者优先。",
+   "companyCity": "广州",
+   "companyName": "极客互动娱乐有限公司",
+   "description": "负责公司手游助手与社区 App 的 Android 端开发；参与架构优化与性能调优；配合产品完成需求迭代。",
+   "companyScale": "100-500人",
+   "detailSource": "MODEL",
+   "educationReq": "本科",
+   "requirements": "1. 本科及以上学历，1-3年 Android 开发经验；\n2. 熟练掌握 Kotlin/Java，熟悉 Jetpack 组件与常见架构模式；\n3. 有性能优化、Crash 治理经验者优先。",
+   "experienceReq": "1-3年",
+   "companyAddress": "广州市天河区珠江新城华夏路 30 号",
+   "companyIndustry": "游戏/互动娱乐",
+   "responsibilities": [
+    "负责公司手游助手与社区App的Android端开发",
+    "参与架构优化与性能调优",
+    "配合产品完成需求迭代"
+   ],
+   "companyDescription": "极客互动是一家集游戏研发与发行于一体的互动娱乐公司，产品覆盖移动端与 PC 端，拥有自研游戏引擎与服务端框架。"
+  },
+  {
+   "id": 457,
+   "city": "上海",
+   "title": "项目经理（互联网）",
+   "skills": "project planning, risk management, stakeholder engagement, software development lifecycle, communication",
+   "status": "PUBLISHED",
+   "jobType": "全职",
+   "category": "技术管理",
+   "hrUserId": 8,
+   "keywords": [
+    "project planning",
+    "risk management",
+    "stakeholder engagement",
+    "software development lifecycle",
+    "communication",
+    "项目管理",
+    "软件开发"
+   ],
+   "companyId": 5,
+   "createdAt": "2026-12-02T10:46:25",
+   "headcount": 5,
+   "salaryMax": 25,
+   "salaryMin": 15,
+   "viewCount": 25,
+   "highlights": [
+    "互联网项目管理",
+    "软件开发生命周期",
+    "风险识别与控制",
+    "多方协调沟通"
+   ],
+   "lookingFor": "你有计算机科学或相关专业学士学位；具备软件开发项目管理经验；拥有出色的沟通协调能力和项目管理技能；熟悉软件开发流程。",
+   "companyCity": "广州",
+   "companyName": "极客互动娱乐有限公司",
+   "description": "Plan and execute software development projects；Manage project schedules and resources；Coordinate with stakeholders to ensure project goals are met；Identify and mitigate project risks；Communicate project status and issues。",
+   "companyScale": "100-500人",
+   "detailSource": "MODEL",
+   "educationReq": "本科",
+   "requirements": "Experience in managing software development projects；Strong project management skills；Excellent communication and negotiation skills；Understanding of software development processes；Bachelor's degree in Computer Science or related field。",
+   "experienceReq": "3-5年",
+   "companyAddress": "广州市天河区珠江新城华夏路 30 号",
+   "companyIndustry": "游戏/互动娱乐",
+   "responsibilities": [
+    "规划并执行软件开发项目",
+    "管理项目进度和资源",
+    "协调各方确保项目目标达成",
+    "识别并降低项目风险",
+    "沟通项目状态和问题"
+   ],
+   "companyDescription": "极客互动是一家集游戏研发与发行于一体的互动娱乐公司，产品覆盖移动端与 PC 端，拥有自研游戏引擎与服务端框架。"
+  },
+  {
+   "id": 47,
+   "city": "成都",
+   "title": "嵌入式软件工程师",
+   "skills": "C,C++,嵌入式,STM32,RTOS",
+   "status": "PUBLISHED",
+   "jobType": "全职",
+   "category": "嵌入式",
+   "hrUserId": 9,
+   "keywords": [
+    "嵌入式",
+    "C++",
+    "STM32",
+    "RTOS",
+    "智能硬件",
+    "驱动开发"
+   ],
+   "companyId": 6,
+   "createdAt": "2026-12-23T16:35:58",
+   "headcount": 3,
+   "salaryMax": 28,
+   "salaryMin": 15,
+   "viewCount": 47,
+   "highlights": [
+    "智能硬件嵌入式开发",
+    "编写外设驱动程序",
+    "系统低功耗优化",
+    "参与稳定性优化"
+   ],
+   "lookingFor": "你是本科及以上学历，电子、计算机相关专业，有1-3年嵌入式开发经验。希望你熟练掌握C/C++，熟悉STM32等主流MCU与RTOS，能看懂原理图。",
+   "companyCity": "成都",
+   "companyName": "芯联智控科技有限公司",
+   "description": "负责智能硬件嵌入式软件的开发与调试；编写外设驱动程序；参与系统低功耗与稳定性优化。",
+   "companyScale": "300-1000人",
+   "detailSource": "MODEL",
+   "educationReq": "本科",
+   "requirements": "1. 本科及以上学历，电子、计算机相关专业，1-3年嵌入式开发经验；\n2. 熟练掌握 C/C++，熟悉 STM32 等主流 MCU 与 RTOS；\n3. 能看懂原理图，会使用示波器等调试工具者优先。",
+   "experienceReq": "1-3年",
+   "companyAddress": "成都市高新区天府大道中段 1268 号",
+   "companyIndustry": "智能硬件/物联网",
+   "responsibilities": [
+    "负责智能硬件嵌入式软件的开发与调试",
+    "编写外设驱动程序",
+    "参与系统低功耗优化",
+    "参与系统稳定性优化"
+   ],
+   "companyDescription": "芯联智控专注于智能硬件、嵌入式系统与物联网解决方案，产品应用于智慧城市、智能家居与工业控制等领域。"
+  },
+  {
+   "id": 456,
+   "city": "北京",
+   "title": "技术团队经理",
+   "skills": "project management, team leadership, agile, software development, technical leadership",
+   "status": "PUBLISHED",
+   "jobType": "全职",
+   "category": "技术管理",
+   "hrUserId": 9,
+   "keywords": [
+    "项目管理",
+    "团队领导",
+    "敏捷开发",
+    "技术领导",
+    "软件开发",
+    "跨职能团队",
+    "技术策略"
+   ],
+   "companyId": 6,
+   "createdAt": "2026-12-07T03:53:03",
+   "headcount": 2,
+   "salaryMax": 30,
+   "salaryMin": 20,
+   "viewCount": 337,
+   "highlights": [
+    "领导软件工程师团队",
+    "制定技术战略",
+    "确保项目按时交付",
+    "跨部门协作",
+    "监督技术质量与创新"
+   ],
+   "lookingFor": "你有软件开发和团队管理的丰富经验，计算机科学或相关领域的学士或硕士学位。希望你具备强大的技术背景，优秀的沟通和领导能力，以及敏捷方法的使用经验。",
+   "companyCity": "成都",
+   "companyName": "芯联智控科技有限公司",
+   "description": "Lead and manage a team of software engineers；Develop and implement technical strategies；Ensure project deadlines are met；Collaborate with cross-functional teams；Oversee technical quality and innovation。",
+   "companyScale": "300-1000人",
+   "detailSource": "MODEL",
+   "educationReq": "硕士",
+   "requirements": "Proven experience in software development and team management；Strong technical background in software engineering；Excellent communication and leadership skills；Experience with agile methodologies；Bachelor's or Master's degree in Computer Science or related field。",
+   "experienceReq": "5年以上",
+   "companyAddress": "成都市高新区天府大道中段 1268 号",
+   "companyIndustry": "智能硬件/物联网",
+   "responsibilities": [
+    "领导和管理软件工程师团队",
+    "制定和实施技术策略",
+    "确保项目截止日期按时完成",
+    "与跨职能团队协作",
+    "监督技术质量和创新"
+   ],
+   "companyDescription": "芯联智控专注于智能硬件、嵌入式系统与物联网解决方案，产品应用于智慧城市、智能家居与工业控制等领域。"
+  }
+ ],
+ "companies": [
+  {
+   "id": 1,
+   "city": "杭州",
+   "name": "星辰科技有限公司",
+   "scale": "100-500人",
+   "address": "杭州市西湖区文三路 100 号",
+   "website": "https://www.xingchen-demo.com",
+   "industry": "互联网",
+   "createdAt": "2026-12-23T15:37:32",
+   "description": "星辰科技有限公司专注于企业级 SaaS 与智能招聘解决方案，核心产品覆盖人力资源数字化、智能匹配与 AI 面试评估等场景，致力于用技术提升招聘效率。"
+  },
+  {
+   "id": 2,
+   "city": "上海",
+   "name": "云启网络技术有限公司",
+   "scale": "50-100人",
+   "address": "上海市浦东新区张江路 88 号",
+   "website": "https://www.yunqi-demo.com",
+   "industry": "企业服务",
+   "createdAt": "2026-12-23T15:37:32",
+   "description": "云启网络是一家以云计算和大模型应用为核心的企业服务公司，提供智能客服、知识库问答、招聘 AI 助手等解决方案。"
+  },
+  {
+   "id": 3,
+   "city": "北京",
+   "name": "智算未来科技有限公司",
+   "scale": "200-1000人",
+   "address": "北京市海淀区中关村大街 27 号",
+   "website": "https://www.zhisuan-demo.com",
+   "industry": "人工智能/大模型",
+   "createdAt": "2026-12-23T16:35:58",
+   "description": "智算未来科技专注于大模型与人工智能技术研发，业务覆盖智能问答、计算机视觉、语音识别与 AI 应用平台，致力于将前沿算法落地到企业级场景。"
+  },
+  {
+   "id": 4,
+   "city": "深圳",
+   "name": "深蓝云科技有限公司",
+   "scale": "500-1000人",
+   "address": "深圳市南山区科技园科苑路 15 号",
+   "website": "https://www.shenlan-demo.com",
+   "industry": "云计算/大数据",
+   "createdAt": "2026-12-23T16:35:58",
+   "description": "深蓝云科技提供云计算基础设施、大数据平台与数据智能解决方案，服务金融、零售、政务等行业客户，拥有自研分布式存储与数据库产品。"
+  },
+  {
+   "id": 5,
+   "city": "广州",
+   "name": "极客互动娱乐有限公司",
+   "scale": "100-500人",
+   "address": "广州市天河区珠江新城华夏路 30 号",
+   "website": "https://www.jike-demo.com",
+   "industry": "游戏/互动娱乐",
+   "createdAt": "2026-12-23T16:35:58",
+   "description": "极客互动是一家集游戏研发与发行于一体的互动娱乐公司，产品覆盖移动端与 PC 端，拥有自研游戏引擎与服务端框架。"
+  },
+  {
+   "id": 6,
+   "city": "成都",
+   "name": "芯联智控科技有限公司",
+   "scale": "300-1000人",
+   "address": "成都市高新区天府大道中段 1268 号",
+   "website": "https://www.xinlian-demo.com",
+   "industry": "智能硬件/物联网",
+   "createdAt": "2026-12-23T16:35:58",
+   "description": "芯联智控专注于智能硬件、嵌入式系统与物联网解决方案，产品应用于智慧城市、智能家居与工业控制等领域。"
+  }
+ ],
+ "users": [
+  {
+   "id": 1,
+   "role": "ADMIN",
+   "email": "admin@recruit.com",
+   "phone": "13800000000",
+   "status": 1,
+   "nickname": "系统管理员",
+   "username": "admin",
+   "createdAt": "2026-12-23T15:37:32"
+  },
+  {
+   "id": 2,
+   "role": "HR",
+   "email": "hr01@xingchen.com",
+   "phone": "13800000001",
+   "status": 1,
+   "nickname": "张招聘",
+   "username": "hr01",
+   "createdAt": "2026-12-23T15:37:32"
+  },
+  {
+   "id": 3,
+   "role": "HR",
+   "email": "hr02@yunqi.com",
+   "phone": "13800000002",
+   "status": 1,
+   "nickname": "李敏",
+   "username": "hr02",
+   "createdAt": "2026-12-23T15:37:32"
+  },
+  {
+   "id": 6,
+   "role": "HR",
+   "email": "hr03@zhisuan.com",
+   "phone": "13800000005",
+   "status": 1,
+   "nickname": "孙丽",
+   "username": "hr03",
+   "createdAt": "2026-12-23T16:35:58"
+  },
+  {
+   "id": 4,
+   "role": "SEEKER",
+   "email": "seeker01@mail.com",
+   "phone": "13800000003",
+   "status": 1,
+   "nickname": "王小明",
+   "username": "seeker01",
+   "createdAt": "2026-12-23T15:37:32"
+  },
+  {
+   "id": 5,
+   "role": "SEEKER",
+   "email": "seeker02@mail.com",
+   "phone": "13800000004",
+   "status": 1,
+   "nickname": "陈思思",
+   "username": "seeker02",
+   "createdAt": "2026-12-23T15:37:32"
+  }
+ ],
+ "seekers": [
+  {
+   "city": "杭州",
+   "major": "计算机科学与技术",
+   "gender": "男",
+   "school": "浙江大学",
+   "skills": "Java,Spring Boot,MySQL,Redis,Vue",
+   "userId": 4,
+   "realName": "王小明",
+   "education": "本科",
+   "selfIntro": "两年Java后端开发经验，熟悉Spring Boot、Spring Cloud微服务架构，参与过电商和招聘类系统的开发，具备良好的代码规范和团队协作能力。",
+   "workYears": 2
+  },
+  {
+   "city": "上海",
+   "major": "软件工程",
+   "gender": "女",
+   "school": "上海交通大学",
+   "skills": "Python,机器学习,深度学习,NLP,PyTorch,SQL",
+   "userId": 5,
+   "realName": "陈思思",
+   "education": "硕士",
+   "selfIntro": "三年算法相关经验，专注于自然语言处理与大模型应用方向，熟悉PyTorch框架，有文本分类、信息抽取项目的落地经验。",
+   "workYears": 3
+  }
+ ],
+ "resumes": [
+  {
+   "id": 1,
+   "status": "PARSED",
+   "rawText": "姓名：王小明\n电话：13812345678\n邮箱：wangxm@example.com\n教育背景：2018-2022 浙江大学 计算机科学与技术 本科\n工作经历：2022至今 某科技公司 Java开发工程师，熟悉Spring Boot、Spring Cloud微服务，使用MySQL、Redis。\n技能：Java, Spring Boot, Spring Cloud, MySQL, Redis, Vue\n项目经验：参与招聘系统开发，负责岗位模块与推荐模块，优化接口性能。",
+   "fileName": "resume.txt",
+   "fileType": "txt",
+   "seekerId": 4,
+   "createdAt": "2026-12-23T15:37:50",
+   "isDefault": 1,
+   "parsedJson": {
+    "name": "王小明",
+    "phone": "13812345678",
+    "email": "wangxm@example.com",
+    "education": "本科",
+    "school": "浙江大学",
+    "major": "",
+    "workYears": 0,
+    "skills": [
+     "Java",
+     "Spring Boot",
+     "Spring Cloud",
+     "MySQL",
+     "Redis",
+     "Vue",
+     "微服务"
+    ],
+    "workExperience": [],
+    "summary": "本科·浙江大学；技能:Java、Spring Boot、Spring Cloud、MySQL、Redis、Vue、微服务"
+   },
+   "parseSource": null
+  }
+ ],
+ "applications": [
+  {
+   "id": 214,
+   "jobId": 427,
+   "status": "WITHDRAWN",
+   "jobCity": "成都",
+   "rawText": "求职意向：UI/UX设计\n\n教育背景\n3 年制，2021-2024 毕业 北京大学 交互设计 硕士\n\n工作经历\n2022.06-2024.03 腾讯科技（北京）有限公司 UI/UX设计师\n负责产品的UI设计，进行用户体验研究，提出设计优化方案。\n\n项目经历\n社交应用迭代项目（设计团队负责人）\n领导团队完成社交应用的设计和开发，负责用户体验研究，提升用户满意度。\n\n专业技能\nInteraction design、User experience、Adobe XD、InVision、Usability testing、UI Mockups\n\n自我评价\n硕士研究生，擅长交互设计和用户体验优化，对设计趋势有敏锐洞察，有扎实的用户研究基础，熟练掌握各种设计软件和工具。",
+   "hrUserId": 2,
+   "jobTitle": "交互设计师（移动端）",
+   "resumeId": 156,
+   "seekerId": 156,
+   "createdAt": "2026-12-07T22:39:33",
+   "jobSkills": "Mobile UX, Interaction Design, Figma, Sketch, UI/UX Best Practices, iOS/Android Design",
+   "salaryMax": 30,
+   "salaryMin": 20,
+   "matchScore": 84,
+   "parsedJson": {
+    "name": "李娜",
+    "phone": "13900000156",
+    "email": "seeker156@example.com",
+    "education": "硕士",
+    "school": "北京大学",
+    "major": "交互设计",
+    "workYears": 2,
+    "skills": [
+     "Interaction design",
+     "User experience",
+     "Adobe XD",
+     "InVision",
+     "Usability testing",
+     "UI Mockups"
+    ],
+    "workExperience": [
+     {
+      "period": "2022.06-2024.03",
+      "company": "腾讯科技（北京）有限公司",
+      "title": "UI/UX设计师",
+      "duties": "负责产品的UI设计，进行用户体验研究，提出设计优化方案。"
+     }
+    ],
+    "summary": "硕士研究生，擅长交互设计和用户体验优化，对设计趋势有敏锐洞察，有扎实的用户研究基础，熟练掌握各种设计软件和工具。"
+   },
+   "companyName": "星辰科技有限公司",
+   "coverLetter": "贵公司这个岗位与我的经历比较契合，希望能有机会进一步沟通。",
+   "jobCategory": "UI/UX设计",
+   "matchSource": null,
+   "matchSummary": "技能与岗位要求重合度高，方向一致，有相关项目经历。",
+   "resumeFileName": "简历-李娜.txt"
+  },
+  {
+   "id": 233,
+   "jobId": 444,
+   "status": "REJECTED",
+   "jobCity": "上海",
+   "rawText": "求职意向：数据库/DBA\n\n教育背景\n3 年制，2020-2023 毕业 上海交通大学 信息管理与信息系统 硕士\n\n工作经历\n2021.07-2022.06 某金融科技公司 数据库工程师\n负责数据库的日常运维、性能优化和备份恢复工作\n2020.07-2021.06 某电商公司 数据库运维工程师\n负责数据库的日常运维、监控和性能优化，处理故障和备份恢复\n\n项目经历\n金融风控系统数据库优化项目（核心开发者）\n参与金融风控系统的数据库优化，提高系统性能和稳定性\n电商数据库迁移项目（项目负责人）\n领导团队完成电商数据库的迁移工作，确保数据安全和业务连续性\n\n专业技能\nSQL Server、MySQL、DBA、Performance Optimization、Backup\n\n自我评价\n具备丰富的数据库性能优化和备份恢复经验，熟悉多种数据库技术，有良好的团队协作能力。",
+   "hrUserId": 7,
+   "jobTitle": "数据库性能优化专家",
+   "resumeId": 164,
+   "seekerId": 164,
+   "createdAt": "2026-12-05T20:06:55",
+   "jobSkills": "SQL, Performance Tuning, MySQL, Oracle, DB2",
+   "salaryMax": 20,
+   "salaryMin": 15,
+   "matchScore": 68,
+   "parsedJson": {
+    "name": "李四",
+    "phone": "13900000164",
+    "email": "seeker164@example.com",
+    "education": "硕士",
+    "school": "上海交通大学",
+    "major": "信息管理与信息系统",
+    "workYears": 3,
+    "skills": [
+     "SQL Server",
+     "MySQL",
+     "DBA",
+     "Performance Optimization",
+     "Backup"
+    ],
+    "workExperience": [
+     {
+      "period": "2021.07-2022.06",
+      "company": "某金融科技公司",
+      "title": "数据库工程师",
+      "duties": "负责数据库的日常运维、性能优化和备份恢复工作"
+     },
+     {
+      "period": "2020.07-2021.06",
+      "company": "某电商公司",
+      "title": "数据库运维工程师",
+      "duties": "负责数据库的日常运维、监控和性能优化，处理故障和备份恢复"
+     }
+    ],
+    "summary": "具备丰富的数据库性能优化和备份恢复经验，熟悉多种数据库技术，有良好的团队协作能力。"
+   },
+   "companyName": "深蓝云科技有限公司",
+   "coverLetter": "贵公司这个岗位与我的经历比较契合，希望能有机会进一步沟通。",
+   "jobCategory": "数据库/DBA",
+   "matchSource": null,
+   "matchSummary": "技能与岗位要求重合度高，方向一致，有相关项目经历。",
+   "resumeFileName": "简历-李四.txt"
+  },
+  {
+   "id": 234,
+   "jobId": 445,
+   "status": "VIEWED",
+   "jobCity": "深圳",
+   "rawText": "求职意向：数据库/DBA\n\n教育背景\n3 年制，2020-2023 毕业 上海交通大学 信息管理与信息系统 硕士\n\n工作经历\n2021.07-2022.06 某金融科技公司 数据库工程师\n负责数据库的日常运维、性能优化和备份恢复工作\n2020.07-2021.06 某电商公司 数据库运维工程师\n负责数据库的日常运维、监控和性能优化，处理故障和备份恢复\n\n项目经历\n金融风控系统数据库优化项目（核心开发者）\n参与金融风控系统的数据库优化，提高系统性能和稳定性\n电商数据库迁移项目（项目负责人）\n领导团队完成电商数据库的迁移工作，确保数据安全和业务连续性\n\n专业技能\nSQL Server、MySQL、DBA、Performance Optimization、Backup\n\n自我评价\n具备丰富的数据库性能优化和备份恢复经验，熟悉多种数据库技术，有良好的团队协作能力。",
+   "hrUserId": 3,
+   "jobTitle": "数据库备份恢复工程师",
+   "resumeId": 164,
+   "seekerId": 164,
+   "createdAt": "2026-12-18T02:35:41",
+   "jobSkills": "Backup, Recovery, SQL, MySQL, Oracle",
+   "salaryMax": 18,
+   "salaryMin": 12,
+   "matchScore": 62,
+   "parsedJson": {
+    "name": "李四",
+    "phone": "13900000164",
+    "email": "seeker164@example.com",
+    "education": "硕士",
+    "school": "上海交通大学",
+    "major": "信息管理与信息系统",
+    "workYears": 3,
+    "skills": [
+     "SQL Server",
+     "MySQL",
+     "DBA",
+     "Performance Optimization",
+     "Backup"
+    ],
+    "workExperience": [
+     {
+      "period": "2021.07-2022.06",
+      "company": "某金融科技公司",
+      "title": "数据库工程师",
+      "duties": "负责数据库的日常运维、性能优化和备份恢复工作"
+     },
+     {
+      "period": "2020.07-2021.06",
+      "company": "某电商公司",
+      "title": "数据库运维工程师",
+      "duties": "负责数据库的日常运维、监控和性能优化，处理故障和备份恢复"
+     }
+    ],
+    "summary": "具备丰富的数据库性能优化和备份恢复经验，熟悉多种数据库技术，有良好的团队协作能力。"
+   },
+   "companyName": "云启网络技术有限公司",
+   "coverLetter": "贵公司这个岗位与我的经历比较契合，希望能有机会进一步沟通。",
+   "jobCategory": "数据库/DBA",
+   "matchSource": null,
+   "matchSummary": "技能与岗位要求重合度高，方向一致，有相关项目经历。",
+   "resumeFileName": "简历-李四.txt"
+  },
+  {
+   "id": 236,
+   "jobId": 451,
+   "status": "OFFER",
+   "jobCity": "杭州",
+   "rawText": "求职意向：区块链\n\n教育背景\n3 年制，2023-2026 毕业 清华大学 软件工程 硕士\n\n实习经历\n在校期间完成过两段与区块链相关的实习，参与了区块链方向的实际工作。\n\n项目经历\n校园社交应用（独立开发）\n开发了一个基于以太坊的校园社交应用，实现了用户身份验证和社交互动。\n\n专业技能\nSolidity、Ethereum、Blockchain、DApp、Smart contract\n\n自我评价\n研究生期间专注于区块链技术研究，擅长智能合约开发，对新兴技术有强烈的好奇心，学习能力强。",
+   "hrUserId": 8,
+   "jobTitle": "区块链产品经理",
+   "resumeId": 166,
+   "seekerId": 166,
+   "createdAt": "2026-11-28T15:13:59",
+   "jobSkills": "Product Management, Blockchain, Ethereum, DApp, User Experience",
+   "salaryMax": 35,
+   "salaryMin": 18,
+   "matchScore": 72,
+   "parsedJson": {
+    "name": "李娜",
+    "phone": "13900000166",
+    "email": "seeker166@example.com",
+    "education": "硕士",
+    "school": "清华大学",
+    "major": "软件工程",
+    "workYears": 0,
+    "skills": [
+     "Solidity",
+     "Ethereum",
+     "Blockchain",
+     "DApp",
+     "Smart contract"
+    ],
+    "workExperience": [],
+    "summary": "研究生期间专注于区块链技术研究，擅长智能合约开发，对新兴技术有强烈的好奇心，学习能力强。"
+   },
+   "companyName": "极客互动娱乐有限公司",
+   "coverLetter": "贵公司这个岗位与我的经历比较契合，希望能有机会进一步沟通。",
+   "jobCategory": "区块链",
+   "matchSource": null,
+   "matchSummary": "技能与岗位要求重合度高，方向一致，有相关项目经历。",
+   "resumeFileName": "简历-李娜.txt"
+  },
+  {
+   "id": 241,
+   "jobId": 373,
+   "status": "SUBMITTED",
+   "jobCity": "广州",
+   "rawText": "求职意向：网络工程\n\n教育背景\n3 年制，2020-2023 毕业 清华大学 计算机科学与技术 硕士\n\n工作经历\n2019.09-2022.07 北京某互联网公司 网络规划师\n负责公司网络规划，包括设备选型、拓扑设计等。\n2022.08-至今 北京某科技公司 网络运维工程师\n负责公司网络运维，包括故障排除、性能监控等。\n\n项目经历\n数据中心网络升级项目（项目经理）\n领导团队完成数据中心网络升级，提高网络性能。\n企业网络重构项目（核心成员）\n参与企业网络重构，优化网络架构，提升网络效率。\n\n专业技能\nRouting、Switching、Network Design、IP Addressing、Network Security\n\n自我评价\n对网络技术充满热情，具备良好的学习能力和团队协作精神，有丰富的网络规划和运维经验，熟悉多种网络设备。",
+   "hrUserId": 3,
+   "jobTitle": "安全运维工程师",
+   "resumeId": 168,
+   "seekerId": 168,
+   "createdAt": "2026-12-22T22:07:42",
+   "jobSkills": "Unix/Linux, Automation Tools, Cloud Security, System Monitoring, Vulnerability Management",
+   "salaryMax": 15,
+   "salaryMin": 10,
+   "matchScore": 53,
+   "parsedJson": {
+    "name": "李静",
+    "phone": "13900000168",
+    "email": "seeker168@example.com",
+    "education": "硕士",
+    "school": "清华大学",
+    "major": "计算机科学与技术",
+    "workYears": 3,
+    "skills": [
+     "Routing",
+     "Switching",
+     "Network Design",
+     "IP Addressing",
+     "Network Security"
+    ],
+    "workExperience": [
+     {
+      "period": "2019.09-2022.07",
+      "company": "北京某互联网公司",
+      "title": "网络规划师",
+      "duties": "负责公司网络规划，包括设备选型、拓扑设计等。"
+     },
+     {
+      "period": "2022.08-至今",
+      "company": "北京某科技公司",
+      "title": "网络运维工程师",
+      "duties": "负责公司网络运维，包括故障排除、性能监控等。"
+     }
+    ],
+    "summary": "对网络技术充满热情，具备良好的学习能力和团队协作精神，有丰富的网络规划和运维经验，熟悉多种网络设备。"
+   },
+   "companyName": "云启网络技术有限公司",
+   "coverLetter": "贵公司这个岗位与我的经历比较契合，希望能有机会进一步沟通。",
+   "jobCategory": "网络安全",
+   "matchSource": null,
+   "matchSummary": "方向不完全一致，但有部分可迁移技能，需要补足岗位核心技能。",
+   "resumeFileName": "简历-李静.txt"
+  },
+  {
+   "id": 242,
+   "jobId": 456,
+   "status": "INTERVIEWING",
+   "jobCity": "北京",
+   "rawText": "求职意向：技术管理\n\n教育背景\n4 年制，2022-2026 毕业 清华大学 计算机科学与技术 本科\n\n工作经历\n2018.09-2022.06 清华大学 学生\n参与校园软件开发项目，负责后端开发。\n\n项目经历\n校园二手交易平台（后端开发）\n负责后端架构设计，实现用户登录、商品发布等功能。\n\n专业技能\nJava、Python、MySQL、Linux、Git\n\n自我评价\n对技术充满热情，善于团队合作，具备扎实的计算机基础知识，熟悉软件开发流程。",
+   "hrUserId": 9,
+   "jobTitle": "技术团队经理",
+   "resumeId": 169,
+   "seekerId": 169,
+   "createdAt": "2026-11-26T23:19:44",
+   "jobSkills": "project management, team leadership, agile, software development, technical leadership",
+   "salaryMax": 30,
+   "salaryMin": 20,
+   "matchScore": 65,
+   "parsedJson": {
+    "name": "张三",
+    "phone": "13900000169",
+    "email": "seeker169@example.com",
+    "education": "本科",
+    "school": "清华大学",
+    "major": "计算机科学与技术",
+    "workYears": 0,
+    "skills": [
+     "Java",
+     "Python",
+     "MySQL",
+     "Linux",
+     "Git"
+    ],
+    "workExperience": [
+     {
+      "period": "2018.09-2022.06",
+      "company": "清华大学",
+      "title": "学生",
+      "duties": "参与校园软件开发项目，负责后端开发。"
+     }
+    ],
+    "summary": "对技术充满热情，善于团队合作，具备扎实的计算机基础知识，熟悉软件开发流程。"
+   },
+   "companyName": "芯联智控科技有限公司",
+   "coverLetter": "贵公司这个岗位与我的经历比较契合，希望能有机会进一步沟通。",
+   "jobCategory": "技术管理",
+   "matchSource": null,
+   "matchSummary": "技能与岗位要求重合度高，方向一致，有相关项目经历。",
+   "resumeFileName": "简历-张三.txt"
+  }
+ ],
+ "interviews": [
+  {
+   "id": 127,
+   "type": "OFFLINE",
+   "jobId": 451,
+   "remark": "面试表现良好",
+   "status": "COMPLETED",
+   "hrUserId": 8,
+   "location": "公司会议室",
+   "seekerId": 166,
+   "createdAt": "2026-12-25T14:12:43",
+   "applicationId": 236,
+   "interviewTime": "2026-12-06T17:09:51"
+  },
+  {
+   "id": 132,
+   "type": "ONLINE",
+   "jobId": 456,
+   "remark": "线上面试，请提前 10 分钟进入会议室",
+   "status": "SCHEDULED",
+   "hrUserId": 9,
+   "location": "https://meet.example.com/143",
+   "seekerId": 169,
+   "createdAt": "2026-12-25T14:12:43",
+   "applicationId": 242,
+   "interviewTime": "2026-12-31T14:11:16"
+  }
+ ],
+ "questions": [
+  {
+   "id": 81,
+   "sort": 1,
+   "source": "RULE",
+   "content": "请谈谈你对「Java」的理解，并结合项目说明你的实际使用经验。",
+   "category": "技术基础",
+   "applicationId": 1,
+   "referenceAnswer": "考察「Java」的核心概念、使用场景与项目实践经验。"
+  },
+  {
+   "id": 82,
+   "sort": 2,
+   "source": "RULE",
+   "content": "在使用「Spring Boot」的过程中，你遇到过哪些典型问题？是如何排查和解决的？",
+   "category": "技术基础",
+   "applicationId": 1,
+   "referenceAnswer": "考察问题定位思路、排查方法与解决能力。"
+  },
+  {
+   "id": 83,
+   "sort": 3,
+   "source": "RULE",
+   "content": "请介绍一个你最有代表性的项目，说明你的职责、遇到的难点以及最终成果。",
+   "category": "项目经验",
+   "applicationId": 1,
+   "referenceAnswer": "考察项目深度、个人贡献与复盘总结能力。"
+  },
+  {
+   "id": 84,
+   "sort": 4,
+   "source": "RULE",
+   "content": "假如你负责的模块上线后出现性能瓶颈，你会如何定位和优化？",
+   "category": "情景应对",
+   "applicationId": 1,
+   "referenceAnswer": "考察性能分析思路：监控发现→定位瓶颈→验证优化→回归验证。"
+  },
+  {
+   "id": 85,
+   "sort": 5,
+   "source": "RULE",
+   "content": "你为什么认为自己适合「Java后端开发工程师」这个岗位？未来三年的职业规划是什么？",
+   "category": "综合素质",
+   "applicationId": 1,
+   "referenceAnswer": "考察求职动机、自我认知与岗位匹配度。"
+  },
+  {
+   "id": 86,
+   "sort": 1,
+   "source": "RULE",
+   "content": "请谈谈你对「Objective-C」的理解，并结合项目说明你的实际使用经验。",
+   "category": "技术基础",
+   "applicationId": 172,
+   "referenceAnswer": "考察「Objective-C」的核心概念、使用场景与项目实践经验。"
+  },
+  {
+   "id": 87,
+   "sort": 2,
+   "source": "RULE",
+   "content": "在使用「Swift」的过程中，你遇到过哪些典型问题？是如何排查和解决的？",
+   "category": "技术基础",
+   "applicationId": 172,
+   "referenceAnswer": "考察问题定位思路、排查方法与解决能力。"
+  },
+  {
+   "id": 88,
+   "sort": 3,
+   "source": "RULE",
+   "content": "请介绍一个你最有代表性的项目，说明你的职责、遇到的难点以及最终成果。",
+   "category": "项目经验",
+   "applicationId": 172,
+   "referenceAnswer": "考察项目深度、个人贡献与复盘总结能力。"
+  },
+  {
+   "id": 89,
+   "sort": 4,
+   "source": "RULE",
+   "content": "假如你负责的模块上线后出现性能瓶颈，你会如何定位和优化？",
+   "category": "情景应对",
+   "applicationId": 172,
+   "referenceAnswer": "考察性能分析思路：监控发现→定位瓶颈→验证优化→回归验证。"
+  },
+  {
+   "id": 90,
+   "sort": 5,
+   "source": "RULE",
+   "content": "你为什么认为自己适合「iOS应用开发工程师」这个岗位？未来三年的职业规划是什么？",
+   "category": "综合素质",
+   "applicationId": 172,
+   "referenceAnswer": "考察求职动机、自我认知与岗位匹配度。"
+  }
+ ],
+ "evaluations": [
+  {
+   "id": 1,
+   "source": null,
+   "reasons": null,
+   "summary": "（本地规则评估）面试记录约 104 字，基于内容长度与关键词给出参考评分，请结合面试实际表现人工复核。",
+   "evidence": null,
+   "createdAt": "2026-12-23T15:37:50",
+   "dimensions": {
+    "专业技能": 72,
+    "沟通表达": 74,
+    "逻辑思维": 72,
+    "岗位匹配": 70
+   },
+   "suggestion": "待定",
+   "interviewId": 1,
+   "overallScore": 72,
+   "applicationId": 1
+  }
+ ],
+ "notifications": [
+  {
+   "id": 1,
+   "type": "APPLICATION",
+   "title": "收到新投递",
+   "isRead": 1,
+   "userId": 2,
+   "content": "王小明 投递了岗位「Java后端开发工程师」，AI 匹配度 95 分，请及时查看。",
+   "createdAt": "2026-12-23T15:37:50"
+  },
+  {
+   "id": 2,
+   "type": "APPLICATION",
+   "title": "投递状态更新",
+   "isRead": 1,
+   "userId": 4,
+   "content": "您投递的岗位「Java后端开发工程师」状态更新为：已查看。",
+   "createdAt": "2026-12-23T15:37:50"
+  },
+  {
+   "id": 3,
+   "type": "INTERVIEW",
+   "title": "面试邀请",
+   "isRead": 1,
+   "userId": 4,
+   "content": "您投递的岗位「Java后端开发工程师」已安排线上面试，时间：2026-12-28 10:00，地点/链接：腾讯会议 123-456-789，请准时参加。",
+   "createdAt": "2026-12-23T15:37:50"
+  },
+  {
+   "id": 4,
+   "type": "EVALUATION",
+   "title": "面试评价已生成",
+   "isRead": 1,
+   "userId": 4,
+   "content": "您应聘的岗位「Java后端开发工程师」面试评价已完成，HR 将尽快与您沟通后续安排。",
+   "createdAt": "2026-12-23T15:37:50"
+  }
+ ],
+ "talents": [
+  {
+   "id": 1,
+   "city": "杭州",
+   "note": "基础扎实",
+   "tags": "Java,后端",
+   "school": "浙江大学",
+   "hrUserId": 2,
+   "realName": "王小明",
+   "resumeId": 1,
+   "seekerId": 4,
+   "createdAt": "2026-12-23T15:37:51",
+   "education": "本科",
+   "workYears": 2,
+   "seekerSkills": "Java,Spring Boot,MySQL,Redis,Vue"
+  }
+ ]
+}

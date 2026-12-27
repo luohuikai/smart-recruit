@@ -1,0 +1,15 @@
+== frontend 技能: CSS,HTML,JavaScript,React,TypeScript,uni-app,Vue.js,Webpack
+  第1次 3784ms 输出token 206 : 15:前端开发工程师(React)(95) | 60:微信小程序开发工程师(90) | 163:React 前端工程师(88) | 195:Web前端工程师(85) | 2:前端开发工程师(uni-app)(80)
+  第2次 3066ms 输出token 228 : 2:前端开发工程师(uni-app)(95) | 60:微信小程序开发工程师(92) | 155:Vue.js 开发工程师(88) | 164:Vue.js 前端开发工程师(85) | 179:Vue.js 开发工程师(82)
+== java 技能: Java,Microservices,MyBatis,MySQL,Nacos,Redis,Spring Boot,Spring Cloud
+  第1次 4090ms 输出token 216 : 1:Java后端开发工程师(95) | 111:高级Java工程师(90) | 100:Java后端开发(88) | 108:Java后端开发工程师(85) | 124:Java后端开发工程师(85)
+  第2次 2637ms 输出token 126 : 1:Java后端开发工程师(95) | 111:高级Java工程师(88) | 108:Java后端开发工程师(85) | 124:Java后端开发工程师(85) | 100:Java后端开发(83)
+== test 技能: API Testing,CI/CD,JMeter,Performance Testing,Pytest,Python,Selenium
+  第1次 3543ms 输出token 223 : 17:软件测试工程师(自动化)(95) | 28:测试开发工程师(92) | 241:测试开发工程师(88) | 234:自动化测试开发工程师(85) | 243:性能测试工程师(82)
+  第2次 4221ms 输出token 239 : 17:软件测试工程师(自动化)(95) | 233:测试工程师(90) | 257:自动化测试工程师(88) | 241:测试开发工程师(85) | 4:测试工程师(75)
+== algo 技能: Deep Learning,Linux,Machine Learning,Natural Language Processing,Python,PyTorch,SQL
+  第1次 4144ms 输出token 236 : 5:算法工程师(NLP方向)(95) | 11:机器学习工程师(90) | 13:大模型算法工程师(85) | 197:机器学习工程师(85) | 205:机器学习工程师(85)
+  第2次 2896ms 输出token 242 : 5:算法工程师(NLP方向)(95) | 11:机器学习工程师(90) | 26:数据挖掘工程师(85) | 207:NLP工程师(85) | 215:NLP工程师(85) | 231:NLP工程师(85)
+== mixed 技能: Go,JavaScript,Kubernetes,Machine Learning,MySQL,Spring Boot
+  第1次 3280ms 输出token 212 : 20:Go后端开发工程师(95) | 136:Go后端开发工程师(90) | 21:全栈开发工程师(85) | 31:DevOps工程师(80) | 1:Java后端开发工程师(75)
+  第2次 2705ms 输出token 136 : 136:Go后端开发工程师(95) | 20:Go后端开发工程师(92) | 147:Go后端全栈工程师(88) | 442:全栈移动开发(85) | 439:全栈开发工程师(82)

@@ -1,0 +1,7 @@
+姓名：王小明
+电话：13812345678
+邮箱：wangxm@example.com
+教育背景：2018-2022 浙江大学 计算机科学与技术 本科
+工作经历：2022至今 某科技公司 Java开发工程师，熟悉Spring Boot、Spring Cloud微服务，使用MySQL、Redis。
+技能：Java, Spring Boot, Spring Cloud, MySQL, Redis, Vue
+项目经验：参与招聘系统开发，负责岗位模块与推荐模块，优化接口性能。

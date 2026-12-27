@@ -1,0 +1,58 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: biz-service
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://127.0.0.1:3306/smart_recruit?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: "${DB_PASSWORD:123456}"
+  data:
+    redis:
+      host: 127.0.0.1
+      port: 6379
+      password: "${REDIS_PASSWORD:123456}"
+      database: 0
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 127.0.0.1:8848
+        ip: 127.0.0.1
+    openfeign:
+      client:
+        config:
+          default:
+            connect-timeout: 5000
+            read-timeout: 150000
+          agent-service:
+            connect-timeout: 5000
+            read-timeout: 150000
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    banner: false
+
+# jwt.secret 与 service.token 必须与 gateway / user-service / agent-service 保持一致，
+# 部署时通过环境变量覆盖，不要沿用这里的开发默认值
+jwt:
+  secret: ${JWT_SECRET:recruit-system-jwt-secret-key-2026-smart-recruitment-platform}
+  expire-hours: 24
+
+# 服务间调用凭证：调用 agent-service 的内部接口时通过 Feign 拦截器写入 X-Service-Token 请求头
+service:
+  token: ${SERVICE_TOKEN:recruit-internal-service-token-2026}
+
+app:
+  upload-dir: ./uploads
+
+logging:
+  level:
+    com.recruit: info

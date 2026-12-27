@@ -1,0 +1,7 @@
+frontend: 技能 8 项，两次推荐 5 个 / 6182 ms / 输入 1492 token；5 个 / 3261 ms / 输入 1491 token
+java: 技能 8 项，两次推荐 8 个 / 6345 ms / 输入 1458 token；5 个 / 3137 ms / 输入 1457 token
+test: 技能 7 项，两次推荐 4 个 / 5813 ms / 输入 1540 token；4 个 / 2482 ms / 输入 1541 token
+algo: 技能 7 项，两次推荐 4 个 / 4643 ms / 输入 1553 token；7 个 / 4440 ms / 输入 1552 token
+mixed: 技能 6 项，两次推荐 3 个 / 3034 ms / 输入 1539 token；4 个 / 2554 ms / 输入 1539 token
+[清理] 已删除 5 个对照账号
+已写入 after.json
