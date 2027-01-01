@@ -151,6 +151,8 @@
 
 		<!-- 悬浮的发布按钮：列表再长也随手能点 -->
 		<view class="fab" v-if="!showForm" @click="openCreate">＋ 发布岗位</view>
+		<!-- 智能助手：右下角悬浮入口 -->
+		<assistant />
 	</view>
 </template>
 

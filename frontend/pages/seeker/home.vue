@@ -268,6 +268,8 @@
 
 		<!-- 回到顶部：往下翻了一段才出现 -->
 		<view class="back-top" v-if="showTop" @click="goTop">↑</view>
+		<!-- 智能助手：右下角悬浮入口 -->
+		<assistant />
 	</view>
 </template>
 

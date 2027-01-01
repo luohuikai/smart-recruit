@@ -2,9 +2,12 @@ package com.recruit.common.exception;
 
 import com.recruit.common.result.Result;
 import org.junit.jupiter.api.Test;
+import org.springframework.http.HttpMethod;
 import org.springframework.mock.web.MockHttpServletResponse;
+import org.springframework.web.HttpRequestMethodNotSupportedException;
 import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.multipart.MaxUploadSizeExceededException;
+import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -61,5 +64,20 @@ class GlobalExceptionHandlerTest {
         assertEquals(500, response.getStatus());
         assertEquals(500, result.getCode());
         assertEquals("系统异常: boom", result.getMessage());
+    }
+
+    @Test
+    void unknownPathsAndWrongMethodsAreNotSystemErrors() {
+        // 路径不存在（例如经网关访问内部接口）：404，不进“系统异常”
+        MockHttpServletResponse notFound = new MockHttpServletResponse();
+        Result<Void> notFoundResult = handler.handleNotFound(new NoResourceFoundException(HttpMethod.PUT, "biz/internal/applications/1/match"), notFound);
+        assertEquals(404, notFound.getStatus());
+        assertEquals(404, notFoundResult.getCode());
+
+        // 路径对、方法不对：405
+        MockHttpServletResponse wrongMethod = new MockHttpServletResponse();
+        Result<Void> wrongMethodResult = handler.handleMethodNotSupported(new HttpRequestMethodNotSupportedException("POST"), wrongMethod);
+        assertEquals(405, wrongMethod.getStatus());
+        assertEquals(405, wrongMethodResult.getCode());
     }
 }

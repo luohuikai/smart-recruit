@@ -66,6 +66,8 @@
 			</view>
 			<button class="btn" :loading="saving" @click="save">保存企业信息</button>
 		</view>
+		<!-- 智能助手：右下角悬浮入口 -->
+		<assistant />
 	</view>
 </template>
 

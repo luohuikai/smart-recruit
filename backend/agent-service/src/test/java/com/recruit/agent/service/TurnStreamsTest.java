@@ -80,4 +80,24 @@ class TurnStreamsTest {
         assertEquals(1, streams.size());
         assertEquals(TurnStreams.THINKING, streams.turn(1L).phase());
     }
+
+    @Test
+    void theAssistantScopeIsKeptApartFromInterviews() {
+        TurnStreams streams = new TurnStreams();
+
+        streams.thinking(TurnStreams.ASSISTANT, 7L);
+        assertEquals(TurnStreams.THINKING, streams.turn(TurnStreams.ASSISTANT, 7L).phase());
+        // 同样编号的投递不受影响：两个范围各有各的条目
+        assertNull(streams.turn(7L));
+        streams.speak(7L, "面试官的话");
+        assertEquals("", streams.turn(TurnStreams.ASSISTANT, 7L).partial());
+
+        streams.speak(TurnStreams.ASSISTANT, 7L, "你一共投了");
+        assertEquals(TurnStreams.SPEAKING, streams.turn(TurnStreams.ASSISTANT, 7L).phase());
+        assertEquals("你一共投了", streams.turn(TurnStreams.ASSISTANT, 7L).partial());
+
+        streams.done(TurnStreams.ASSISTANT, 7L);
+        assertEquals(TurnStreams.DONE, streams.turn(TurnStreams.ASSISTANT, 7L).phase());
+        assertNull(streams.turn(TurnStreams.ASSISTANT, null));
+    }
 }

@@ -16,6 +16,11 @@ public final class CacheKeys {
     public static final Duration AI_RESULT_TTL = Duration.ofMinutes(30);
     /** “今天看过”的标记比一天略长，过了当天的零点后自然失效 */
     public static final Duration VIEW_MARK_TTL = Duration.ofHours(26);
+    /**
+     * 智能助手“同一个对话一次只回答一句”的锁的过期时间。正常情况下回答完就释放，
+     * 这么长只是兜底：服务中途停了，锁也会自己过期，不至于这个对话一直发不出话
+     */
+    public static final Duration ASSISTANT_LOCK_TTL = Duration.ofMinutes(3);
 
     private static final DateTimeFormatter DAY = DateTimeFormatter.BASIC_ISO_DATE;
 
@@ -40,5 +45,10 @@ public final class CacheKeys {
     /** 某个人某天看过某个岗位的标记，用来保证浏览量每人每岗位每天只加一次 */
     public static String jobViewed(Long jobId, Long userId, LocalDate day) {
         return "job:viewed:" + jobId + ":" + userId + ":" + day.format(DAY);
+    }
+
+    /** 智能助手某个对话的“发送锁”：上一句还在回答时不接下一句，免得连点两下重复调用大模型 */
+    public static String assistantLock(Long conversationId) {
+        return "cache:assistant:lock:" + conversationId;
     }
 }

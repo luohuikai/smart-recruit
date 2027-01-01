@@ -1,6 +1,7 @@
 // 渲染检查：把 uni-app 页面的脚本和模板原样取出来，用 Vue 的服务端渲染跑一遍，
 // 核对在“大模型结果 / 本地规则结果 / 还在计算 / 旧数据 / 筛选后没有结果”各种情况下页面上实际出现的文字，
-// 以及 utils/paging.js 的分页逻辑。它替代不了 HBuilderX 里的真机效果（样式、平台差异看不到），
+// 以及 utils/paging.js 的分页逻辑，和智能助手组件（components/assistant/assistant.vue，和页面一样取脚本和模板）。
+// 它替代不了 HBuilderX 里的真机效果（样式、平台差异看不到），
 // 但模板表达式和辅助函数是真的执行了。用法：node render-check.mjs
 import { createRequire } from 'node:module';
 import { readFileSync, writeFileSync, mkdtempSync, rmSync } from 'node:fs';
@@ -19,11 +20,14 @@ const pagingUrl = pathToFileURL(join(frontend, 'utils', 'paging.js')).href;
 
 const scratch = mkdtempSync(join(tmpdir(), 'recruit-render-'));
 const warnings = [];
+// 本地存储里 token 有值：登录后的页面按“已登录”渲染（智能助手的悬浮入口只在登录后显示）。
+// 个别用例要“没登录”，在用例里写 storage: { token: '' }
+const defaultStorage = (key) => (key === 'token' ? 'test-token' : '');
 globalThis.uni = {
     navigateTo() {},
     showToast() {},
     showModal() {},
-    getStorageSync() { return '' }
+    getStorageSync: defaultStorage
 };
 
 // 请求函数默认都不返回，页面就停在初始状态，数据由各个用例自己塞进去；行为用例会让其中某个按它指定的来。
@@ -123,6 +127,24 @@ const PANEL = {
 const AI_UP = { agentService: 'UP', configSource: 'file',
   chat: { configured: true, model: 'glm-5.2', provider: 'open.bigmodel.cn' },
   embedding: { configured: true, model: 'embedding-3', provider: 'open.bigmodel.cn' } };
+const ASSISTANT = 'components/assistant/assistant.vue';
+// 智能助手的一个对话：两问两答。第二句退回了本地规则（限流）
+const assistantView = {
+  conversation: { id: 7, title: '我投了哪些岗位', messageCount: 4 },
+  suggestions: ['我投了哪些岗位？', '我接下来有几场面试？'],
+  messages: [
+    { id: 1, role: 'USER', content: '我投了哪些岗位' },
+    { id: 2, role: 'ASSISTANT', content: '你投了 2 个岗位。', tool: 'my_applications', toolLabel: '我的投递', source: 'MODEL',
+      createdAt: '2026-12-30T10:00:00', aiMeta: { source: 'MODEL', model: 'glm-5.2', fallbackReason: null } },
+    { id: 3, role: 'USER', content: '我接下来有几场面试' },
+    { id: 4, role: 'ASSISTANT', content: '你接下来有 1 场面试。', tool: 'my_interviews', toolLabel: '我的面试', source: 'RULE',
+      createdAt: '2026-12-30T10:01:00', aiMeta: { source: 'RULE', model: null, fallbackReason: 'RATE_LIMITED' } }
+  ]
+};
+// 接了智能助手悬浮入口的页面（登录、注册、文字面试页不接：那几页不打扰）
+const ASSISTANT_PAGES = ['admin/applications', 'admin/companies', 'admin/home', 'admin/interviews', 'admin/jobs', 'admin/talents', 'admin/users',
+  'common/messages', 'hr/applicant-detail', 'hr/applications', 'hr/company', 'hr/home', 'hr/interview-detail', 'hr/interviews', 'hr/jobs',
+  'hr/stats', 'hr/talent-pool', 'seeker/applications', 'seeker/home', 'seeker/interviews', 'seeker/job-detail', 'seeker/profile', 'seeker/resume'];
 const EVALUATION = { overallScore: 78, suggestion: '建议录用', summary: '基础扎实', dimensions: { 专业能力: 80 }, source: 'MODEL' };
 const INTERVIEW = { status: 'COMPLETED', applicationId: 1 };
 const cases = [
@@ -904,7 +926,72 @@ const cases = [
     { page: 'pages/admin/home.vue', name: '管理员首页：没有未读消息时只写“消息”',
       data: {},
       has: ['🔔消息</view>'],
-      lacks: ['条新消息', 'pill-dot'] }
+      lacks: ['条新消息', 'pill-dot'] },
+
+    // ---- 智能助手：登录后的每个页面右下角的悬浮入口和聊天弹窗（components/assistant/assistant.vue）
+    { page: ASSISTANT, name: '智能助手：没点开时只有右下角的悬浮按钮',
+      data: { loggedIn: true },
+      has: ['class="as-fab"'],
+      lacks: ['as-sheet', 'as-input'] },
+    { page: ASSISTANT, name: '智能助手：没登录时不显示',
+      data: {}, storage: { token: '' },
+      lacks: ['as-fab', 'as-sheet'] },
+    { page: ASSISTANT, name: '智能助手：打开后还没有对话：欢迎语、例句、状态胶囊写模型名',
+      data: { loggedIn: true, open: true, aiStatus: { text: 'glm-5.2', level: 'model' }, suggestions: ['我投了哪些岗位？', '给我推荐一些岗位'] },
+      has: ['class="as-sheet"', 'class="as-status as-status-model"', '>glm-5.2</text>', '你好，我是智能助手', '>我投了哪些岗位？</text>', '>给我推荐一些岗位</text>',
+        'placeholder="问我平台里的数据，或求职、招聘上的问题"', '回答由大模型生成，仅供参考；涉及的数据以页面里的为准。'],
+      count: [['class="as-chip"', 2]],
+      lacks: ['正在想…', 'as-msg'] },
+    { page: ASSISTANT, name: '智能助手：智能服务没在运行时胶囊如实写',
+      data: { loggedIn: true, open: true, aiStatus: { text: '智能服务未运行', level: 'down' } },
+      has: ['class="as-status as-status-down"', '>智能服务未运行</text>'] },
+    { page: ASSISTANT, name: '智能助手：对话里的问话在右边、回答在左边，带来源和查了哪个数据',
+      data: { loggedIn: true, open: true, ...assistantView },
+      has: ['class="as-msg as-msg-mine"', 'class="as-msg as-msg-ai"', '我投了哪些岗位</text>', '你投了 2 个岗位。</text>', '>glm-5.2</text>',
+        '查了：我的投递', '>规则</text>', 'class="as-src rule"', '查了：我的面试'],
+      // 退回本地规则的原因写在气泡下面
+      count: [['class="as-fallback">大模型被限流了，以下内容由本地规则计算，稍后再试会恢复', 1]],
+      lacks: ['你好，我是智能助手', 'as-chip', '正在想…'] },
+    { page: ASSISTANT, name: '智能助手：智能服务没在运行时那句固定的话下面不加“退回规则”的说明',
+      data: { loggedIn: true, open: true, conversation: { id: 7 }, messages: [{ id: 2, role: 'ASSISTANT', content: '智能服务暂时没有回应，请稍后再试。', source: 'RULE',
+        aiMeta: { source: 'RULE', model: null, fallbackReason: null } }] },
+      has: ['>规则</text>', '智能服务暂时没有回应，请稍后再试。</text>'],
+      lacks: ['as-fallback', '本地规则计算'] },
+    { page: ASSISTANT, name: '智能助手：老数据没有来源标记时气泡上不乱标',
+      data: { loggedIn: true, open: true, conversation: { id: 7 }, messages: [{ id: 2, role: 'ASSISTANT', content: '以前的一句话' }] },
+      has: ['以前的一句话</text>'],
+      lacks: ['as-src', 'as-meta', '大模型</text>', '规则</text>'] },
+    { page: ASSISTANT, name: '智能助手：等回答、还没开口：三个点在跳',
+      data: { loggedIn: true, open: true, ...assistantView, sending: true, partial: '' },
+      has: ['正在想…', 'id="as-bottom"', 'scroll-into-view="as-bottom"'],
+      count: [['class="as-dot"', 3]],
+      lacks: ['as-caret'] },
+    { page: ASSISTANT, name: '智能助手：等回答、已经开口：显示说出来的部分和光标',
+      data: { loggedIn: true, open: true, ...assistantView, sending: true, partial: '你投了 2 个' },
+      has: ['>你投了 2 个</text><text class="as-caret"></text>', 'id="as-bottom"'],
+      lacks: ['正在想…', 'as-dot'] },
+    { page: ASSISTANT, name: '智能助手：有新消息时滚到最后一条',
+      data: { loggedIn: true, open: true, ...assistantView },
+      has: ['scroll-into-view="as-m-4"', 'id="as-m-4"'] },
+    { page: ASSISTANT, name: '智能助手：历史对话列表',
+      data: { loggedIn: true, open: true, showHistory: true, historyLoaded: true, conversation: { id: 7 },
+        history: [{ id: 7, title: '我投了哪些岗位', messageCount: 4, updatedAt: fresh },
+          { id: 5, title: '', messageCount: 2, updatedAt: '2026-12-20T09:00:00' }] },
+      has: ['class="active as-hist"', '>我投了哪些岗位</view>', '4 条消息 · 刚刚', '（没有标题）', '2 条消息 · 2026-12-20', 'class="active as-head-btn"'],
+      count: [['class="active as-hist"', 1], ['class="as-hist"', 1]],
+      lacks: ['你好，我是智能助手', 'as-msg'] },
+    { page: ASSISTANT, name: '智能助手：历史对话还在读取 / 一个都没有',
+      data: { loggedIn: true, open: true, showHistory: true, historyLoaded: false, history: [] },
+      has: ['正在读取…'],
+      lacks: ['还没有历史对话'] },
+    { page: ASSISTANT, name: '智能助手：历史对话一个都没有',
+      data: { loggedIn: true, open: true, showHistory: true, historyLoaded: true, history: [] },
+      has: ['还没有历史对话'],
+      lacks: ['正在读取…'] },
+    { page: ASSISTANT, name: '智能助手：对话没能加载出来时给重试',
+      data: { loggedIn: true, open: true, loadError: '网络异常，请检查后端服务是否启动' },
+      has: ['class="as-error"', '网络异常，请检查后端服务是否启动', '>重试</text>'],
+      lacks: ['你好，我是智能助手'] }
 ];
 
 let failed = 0;
@@ -914,7 +1001,9 @@ let logicCaseCount = 0;
 let flowCaseCount = 0;
 try {
     for (const testCase of cases) {
+        if (testCase.storage) globalThis.uni.getStorageSync = (key) => testCase.storage[key] ?? '';
         const html = await render(testCase.page, testCase.data);
+        if (testCase.storage) globalThis.uni.getStorageSync = defaultStorage;
         const problems = [];
         for (const text of testCase.has || []) {
             if (!html.includes(text)) problems.push(`缺少「${text}」`);
@@ -1025,7 +1114,10 @@ try {
             fmt.generatedAgoText(0, true), fmt.generatedAgoText('x', true)].join('|'), '5 分钟前生成|||'],
         ['reviewTypeText', ['evaluation_mismatch', 'score_inconsistent', 'quote_not_found', 'resume_conflict', 'answer_conflict', 'other', 'x', undefined].map(fmt.reviewTypeText).join('|'),
             '评价与回答不符|分数与点评矛盾|引用找不到出处|简历与回答矛盾|前后回答矛盾|需要核对|需要核对|需要核对'],
-        ['reviewSeverityText', ['high', 'medium', 'low', 'x', undefined].map(fmt.reviewSeverityText).join('|'), '重点|建议核对|提示|建议核对|建议核对']
+        ['reviewSeverityText', ['high', 'medium', 'low', 'x', undefined].map(fmt.reviewSeverityText).join('|'), '重点|建议核对|提示|建议核对|建议核对'],
+        // 智能助手的悬浮入口：该接的 23 个页面都接了、而且只接一次；登录、注册、文字面试页不接
+        ...ASSISTANT_PAGES.map((p) => [`智能助手入口 ${p}`, String((readFileSync(join(frontend, 'pages', p + '.vue'), 'utf8').match(/<assistant \/>/g) || []).length), '1']),
+        ...['login/login', 'register/seeker', 'register/hr', 'seeker/ai-interview'].map((p) => [`智能助手入口 ${p}（不接）`, /<assistant/.test(readFileSync(join(frontend, 'pages', p + '.vue'), 'utf8')), false])
     ];
     textCaseCount = textCases.length;
     for (const [name, actual, expected] of textCases) {
@@ -1367,6 +1459,179 @@ try {
             flowCheck('再点胶囊收起', vm.showAiPanel, false);
         } finally {
             delete globalThis.__stub;
+        }
+    }
+    // 智能助手组件“点发送”之后的几步：问的话先出现、边生成边显示、回答落库后接上；失败时问的话放回输入框还是留着；
+    // 关掉弹窗再打开接着等；打开时发现有一句还没回答也接着等
+    {
+        const component = await loadPage(ASSISTANT);
+        // 计时器排进队列，想让它们走一步再走（和文字面试那段一样的做法）
+        const timers = [];
+        const saved = { setTimeout: globalThis.setTimeout, clearTimeout: globalThis.clearTimeout };
+        globalThis.setTimeout = (fn) => { const timer = { fn, alive: true }; timers.push(timer); return timer; };
+        globalThis.clearTimeout = (timer) => { if (timer) timer.alive = false; };
+        const fire = async () => {
+            const i = timers.findIndex((timer) => timer.alive);
+            if (i >= 0) timers.splice(i, 1)[0].fn();
+            await drain();
+        };
+        const alive = () => timers.filter((timer) => timer.alive).length;
+        const answer = { conversation: { id: 7, title: '我投了哪些岗位', messageCount: 4 },
+            message: { id: 4, role: 'ASSISTANT', content: '你投了 2 个岗位。', tool: 'my_applications', toolLabel: '我的投递', source: 'MODEL',
+                aiMeta: { source: 'MODEL', model: 'glm-5.2', fallbackReason: null } } };
+        // 一个已经有一问（还没答）的对话；每个用例各拿一份，免得互相改到
+        const earlier = () => ({ conversation: { id: 7, title: '之前的问题', messageCount: 2 }, suggestions: [],
+            messages: [{ id: 3, role: 'USER', content: '之前的问题' }] });
+        // “/open”和“/conversations/{id}”读回的对话，由各段用例自己改
+        let stored = earlier();
+        const states = [];
+        const asked = [];
+        let toast = '';
+        globalThis.uni.showToast = (options) => { toast = options.title; };
+        try {
+            const send = deferred();
+            // 读对话（/open、/conversations/{id}）拿到的是 stored；流式进度按 states 一个一个给，用完就当“还在想”
+            const getSilentView = (url) => {
+                asked.push(['getSilent', url]);
+                return Promise.resolve(url.endsWith('/stream') ? (states.shift() || { phase: 'thinking', partial: '' }) : stored);
+            };
+            globalThis.__stub = {
+                getSilent: getSilentView,
+                post: (url, body, opts) => { asked.push(['post', url, body, opts && opts.timeout]); return send.promise; },
+                loadAiStatus: () => Promise.resolve(AI_UP)
+            };
+            const vm = pageVm(component, { loggedIn: true, open: true, ...earlier() });
+            vm.input = '  我投了哪些岗位  ';
+            vm.send();
+            await drain();
+            flowCheck('点发送：问的话立刻出现在右边，输入框清空，开始等回答', [vm.sending, vm.messages.length, vm.messages[1].content, vm.input, vm.canSend], [true, 2, '我投了哪些岗位', '', false]);
+            flowCheck('发出的是去掉首尾空白的问话和对话编号，超时放宽到 150 秒', asked[0], ['post', '/biz/assistant/send', { conversationId: 7, content: '我投了哪些岗位' }, 150000]);
+            vm.send('再问一句');
+            flowCheck('等回答时再点发送不会重复发', asked.length, 1);
+            await fire();
+            flowCheck('开始取已经说出来的部分', asked[1], ['getSilent', '/biz/assistant/conversations/7/stream']);
+            flowCheck('还没开口：气泡里是“正在想”', [vm.partial, vm.anchor], ['', 'as-bottom']);
+            states.push({ phase: 'speaking', partial: '你投了' }, { phase: 'speaking', partial: '你投了 2 个' });
+            await fire();
+            flowCheck('开口后把已经说出来的部分放进气泡', vm.partial, '你投了');
+            await fire();
+            flowCheck('每取一次就多显示一些', vm.partial, '你投了 2 个');
+            send.resolve(answer);
+            await drain();
+            await drain();
+            flowCheck('回答落库后：接在问话后面，等待结束，不再轮询', [vm.messages.length, vm.messages[2].content, vm.conversation.title, vm.sending, vm.partial, alive()],
+                [3, '你投了 2 个岗位。', '我投了哪些岗位', false, '', 0]);
+
+            // 还没有对话：先把对话建好（流式进度按编号取），再发
+            timers.length = 0;
+            const created = deferred();
+            const sent = deferred();
+            globalThis.__stub.post = (url, body, opts) => { asked.push(['post', url, body]); return url.endsWith('/conversations') ? created.promise : sent.promise; };
+            const fresh = pageVm(component, { loggedIn: true, open: true, suggestions: ['给我推荐一些岗位'] });
+            fresh.ask(fresh.suggestions[0]);
+            await drain();
+            flowCheck('没有对话时点例句：先建对话', asked[asked.length - 1], ['post', '/biz/assistant/conversations', undefined]);
+            flowCheck('对话还没建好：问的话先不显示', [fresh.messages.length, fresh.sending], [0, true]);
+            created.resolve({ conversation: { id: 9, title: '', messageCount: 0 }, messages: [], suggestions: ['给我推荐一些岗位'] });
+            await drain();
+            flowCheck('对话建好后问的话才显示、才发出去', [asked[asked.length - 1], fresh.messages[0].content, fresh.conversation.id],
+                [['post', '/biz/assistant/send', { conversationId: 9, content: '给我推荐一些岗位' }], '给我推荐一些岗位', 9]);
+            sent.resolve({ conversation: { id: 9, title: '给我推荐一些岗位', messageCount: 2 }, message: { id: 11, role: 'ASSISTANT', content: '推荐这 3 个。', source: 'RULE',
+                aiMeta: { source: 'RULE', model: null, fallbackReason: 'NOT_CONFIGURED' } } });
+            await drain();
+            await drain();
+            flowCheck('新对话里的回答接上', [fresh.messages.length, fresh.messages[1].content, fresh.sending], [2, '推荐这 3 个。', false]);
+
+            // 发送失败：先重新读一遍对话，看问的话存没存上
+            timers.length = 0;
+            globalThis.__stub.post = () => Promise.reject(Object.assign(new Error('上一句还在回答，请稍候再发'), { code: 429 }));
+            const retry = pageVm(component, { loggedIn: true, open: true, ...earlier() });
+            retry.input = '再问一句';
+            retry.send();
+            await drain();
+            await drain();
+            await drain();
+            flowCheck('没发出去（后端拒了）：问的话撤回、放回输入框、等待结束', [retry.sending, retry.messages.length, retry.input, alive()], [false, 1, '再问一句', 0]);
+            stored = { conversation: { id: 7, title: '之前的问题', messageCount: 3 }, suggestions: [],
+                messages: [{ id: 3, role: 'USER', content: '之前的问题' }, { id: 12, role: 'USER', content: '再问一句' }] };
+            globalThis.__stub.post = () => Promise.reject(new Error('请求超时，请稍后重试'));
+            retry.send();
+            await drain();
+            await drain();
+            await drain();
+            flowCheck('超时了、但问的话已经存进对话：留着它，接着等回答', [retry.sending, retry.messages.length, retry.input, alive()], [true, 2, '', 1]);
+            // 接着等的时候流式进度说“结束了”：重新读一次对话，回答已经存好了
+            stored = { ...stored, messages: [...stored.messages, answer.message] };
+            states.push({ phase: 'done', partial: '你投了 2 个岗位。' });
+            await fire();
+            await drain();
+            await drain();
+            flowCheck('接着等的那一句结束了：重读对话，回答接上、等待结束', [retry.sending, retry.messages.length, retry.messages[2].content, alive()], [false, 3, '你投了 2 个岗位。', 0]);
+
+            // 等回答时关掉弹窗：不再轮询（回答照样会存进对话）；再打开接着取
+            timers.length = 0;
+            const waiting = deferred();
+            stored = earlier();
+            globalThis.__stub.post = () => waiting.promise;
+            const popup = pageVm(component, { loggedIn: true, open: true, ...earlier() });
+            popup.send('还在等的那句');
+            await drain();
+            popup.close();
+            flowCheck('等回答时关掉弹窗：停止轮询，但这一句还在等', [popup.open, popup.sending, alive()], [false, true, 0]);
+            popup.show();
+            flowCheck('再打开：接着取这一句', [popup.open, alive()], [true, 1]);
+            await fire();
+            flowCheck('取的是这个对话的流式进度', asked[asked.length - 1], ['getSilent', '/biz/assistant/conversations/7/stream']);
+            waiting.resolve(answer);
+            await drain();
+            await drain();
+            flowCheck('关着弹窗时回答也照常接上', [popup.messages.length, popup.sending], [3, false]);
+
+            // 打开时发现最后一句是用户的话、还没有回答（多半在别的页面上问的）：进入等待、开始取
+            timers.length = 0;
+            stored = { conversation: { id: 7, title: '别的页面上问的', messageCount: 1 }, suggestions: [],
+                messages: [{ id: 21, role: 'USER', content: '别的页面上问的' }] };
+            const other = pageVm(component, { loggedIn: true });
+            other.show();
+            await drain();
+            await drain();
+            flowCheck('打开时最后一句还没回答：读回对话、进入等待', [other.open, other.conversation.id, other.sending, other.aiStatus.text], [true, 7, true, 'glm-5.2']);
+            other.pickConversation({ id: 8 });
+            flowCheck('等回答时不能切换到别的对话', toast, '等这一句回答完再看别的对话');
+            other.newConversation();
+            flowCheck('等回答时不能开新对话', toast, '等这一句回答完再开新对话');
+
+            // 历史对话：点开读取列表，点一条切过去；“新对话”换成一个空对话
+            timers.length = 0;
+            globalThis.__stub.getSilent = (url) => {
+                asked.push(['getSilent', url]);
+                if (url.endsWith('/conversations')) return Promise.resolve([{ id: 8, title: '旧对话', messageCount: 2, updatedAt: fresh }]);
+                if (url.endsWith('/conversations/8')) {
+                    return Promise.resolve({ conversation: { id: 8, title: '旧对话', messageCount: 2 }, suggestions: [],
+                        messages: [{ id: 1, role: 'USER', content: '旧问题' }, { id: 2, role: 'ASSISTANT', content: '旧回答', source: 'MODEL' }] });
+                }
+                return Promise.resolve({ phase: 'none', partial: '' });
+            };
+            globalThis.__stub.post = () => Promise.resolve({ conversation: { id: 9, title: '', messageCount: 0 }, messages: [], suggestions: ['一', '二', '三', '四'] });
+            const list = pageVm(component, { loggedIn: true, open: true });
+            list.toggleHistory();
+            await drain();
+            flowCheck('点“历史”：读取会话列表', [list.showHistory, list.history.length, list.historyLoaded], [true, 1, true]);
+            list.pickConversation(list.history[0]);
+            await drain();
+            flowCheck('点一条历史对话：切过去、退出列表、最后一句有回答所以不用等', [list.conversation.id, list.messages[1].content, list.showHistory, list.sending], [8, '旧回答', false, false]);
+            list.newConversation();
+            await drain();
+            await drain();
+            flowCheck('点“新对话”：换成一个空对话，例句回来', [list.conversation.id, list.messages.length, list.suggestions.length, list.anchor], [9, 0, 4, '']);
+            const before = asked.length;
+            list.newConversation();
+            await drain();
+            flowCheck('已经是一个空对话时再点“新对话”不重复建', asked.length - before, 0);
+        } finally {
+            Object.assign(globalThis, saved);
+            delete globalThis.__stub;
+            globalThis.uni.showToast = () => {};
         }
     }
     flowCaseCount = flow.length;

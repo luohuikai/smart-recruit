@@ -1,7 +1,7 @@
 #!/bin/bash
 # 前端改完后的两层快速检查（第三层是 real-build/build.sh 的真实构建）：
-#   1. 编译：24 个页面和 App.vue 用 Vue 的编译器逐个编译（模板、脚本、样式），utils 下的文件用 Node 检查语法
-#   2. 渲染：各种数据下页面上实际出现的文字，以及 utils/paging.js 的分页逻辑
+#   1. 编译：App.vue、27 个页面和 components 下的组件用 Vue 的编译器逐个编译（模板、脚本、样式），utils 下的文件用 Node 检查语法
+#   2. 渲染：各种数据下页面上实际出现的文字，utils/paging.js 的分页逻辑，智能助手组件的显示和“点发送”之后的几步
 # Vue 编译器直接用 HBuilderX 自带的那份，不需要 npm install。
 # 用法：bash scripts/frontend-check/check.sh            两层都跑
 #       bash scripts/frontend-check/check.sh a.vue b.vue 只编译指定的文件（相对 frontend 目录）
@@ -10,7 +10,7 @@ F="$(cd "$D/../../frontend" && pwd)"
 all=0
 if [ $# -eq 0 ]; then
 	all=1
-	set -- "$F/App.vue" "$F"/utils/*.js "$F"/pages/*/*.vue
+	set -- "$F/App.vue" "$F"/utils/*.js "$F"/pages/*/*.vue "$F"/components/*/*.vue
 else
 	files=()
 	for f in "$@"; do files+=("$F/$f"); done

@@ -34,6 +34,8 @@
 				</view>
 			</view>
 		</view>
+		<!-- 智能助手：右下角悬浮入口 -->
+		<assistant />
 	</view>
 </template>
 

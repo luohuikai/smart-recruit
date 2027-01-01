@@ -67,6 +67,8 @@
 			<button class="btn btn-small btn-plain" v-if="filter !== 'ALL'" @click="filter = 'ALL'">看全部</button>
 			<button class="btn btn-small" v-else @click="goHome">去逛岗位</button>
 		</view>
+		<!-- 智能助手：右下角悬浮入口 -->
+		<assistant />
 	</view>
 </template>
 

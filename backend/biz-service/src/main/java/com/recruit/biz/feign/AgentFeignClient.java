@@ -71,4 +71,19 @@ public interface AgentFeignClient {
      */
     @GetMapping("/internal/streams/{applicationId}")
     Result<Map<String, Object>> streamPartial(@PathVariable("applicationId") Long applicationId);
+
+    /**
+     * 智能助手的第一步：判断回答用户这句话需不需要查平台里的数据、用哪个查询。
+     * 模型只能在请求里给的清单（按角色）里选；refId 为对话 ID
+     */
+    @PostMapping("/agent/ai/assistant-route")
+    Result<Map<String, Object>> assistantRoute(@RequestBody Map<String, Object> body);
+
+    /** 智能助手的回答：有数据按数据回答，没数据按常识回答。流式生成，页面在等的时候取 assistantStreamPartial */
+    @PostMapping("/agent/ai/assistant-answer")
+    Result<Map<String, Object>> assistantAnswer(@RequestBody Map<String, Object> body);
+
+    /** 智能助手这一句回答已经说出来的部分（只读，不调用大模型） */
+    @GetMapping("/internal/streams/assistant/{conversationId}")
+    Result<Map<String, Object>> assistantStreamPartial(@PathVariable("conversationId") Long conversationId);
 }

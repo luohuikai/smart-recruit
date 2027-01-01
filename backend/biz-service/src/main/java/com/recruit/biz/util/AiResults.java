@@ -23,4 +23,12 @@ public final class AiResults {
         }
         return source;
     }
+
+    /** aiMeta 里的一个文字字段（如 model、fallbackReason）；没有标记或这个字段为空时为 null */
+    public static String text(Map<String, Object> result, String key) {
+        if (result == null || !(result.get(META_KEY) instanceof Map<?, ?> meta) || meta.get(key) == null) {
+            return null;
+        }
+        return String.valueOf(meta.get(key));
+    }
 }

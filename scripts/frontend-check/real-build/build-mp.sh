@@ -24,7 +24,7 @@ U="$(cygpath -m "${TEMP:-/tmp}")/recruit-frontend-check/mp-build"
 
 rm -rf "$U/project" "$U/dist"
 mkdir -p "$U/project" "$U/dist"
-cp -r "$F/App.vue" "$F/main.js" "$F/pages.json" "$F/manifest.json" "$F/uni.scss" "$F/pages" "$F/utils" "$F/static" "$U/project/"
+cp -r "$F/App.vue" "$F/main.js" "$F/pages.json" "$F/manifest.json" "$F/uni.scss" "$F/pages" "$F/components" "$F/utils" "$F/static" "$U/project/"
 
 # 环境变量照 HBuilderX 自己启动编译器时的那一套（见 plugins/uniapp-extension/out/index.js 里的 getEnv）
 cd "$H/plugins/uniapp-cli-vite" || exit 1

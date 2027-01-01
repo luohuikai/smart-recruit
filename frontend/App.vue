@@ -2071,10 +2071,11 @@
 		transform: scale(0.94);
 	}
 
+	/* 回到顶部：往上让一格，右下角的位置留给智能助手的悬浮按钮 */
 	.back-top {
 		position: fixed;
 		right: 18px;
-		bottom: calc(96px + env(safe-area-inset-bottom));
+		bottom: calc(146px + env(safe-area-inset-bottom));
 		z-index: 15;
 		width: 42px;
 		height: 42px;

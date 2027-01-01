@@ -1,11 +1,16 @@
 -- ============================================================
 -- 智能招聘与面试评估系统 数据库脚本
 -- MySQL 8.0  数据库: smart_recruit
+--
+-- 新建库用这一份就够了（17 张表）。它会先删掉库里已有的同名表再重建，数据全部清空：
+-- 想保留数据的旧库不要执行它，按 docs/部署文档.md 里的顺序执行各个升级脚本。
 -- ============================================================
 CREATE DATABASE IF NOT EXISTS smart_recruit DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
 USE smart_recruit;
 
 SET FOREIGN_KEY_CHECKS = 0;
+DROP TABLE IF EXISTS assistant_message;
+DROP TABLE IF EXISTS assistant_conversation;
 DROP TABLE IF EXISTS interview_chat_message;
 DROP TABLE IF EXISTS interview_evaluation;
 DROP TABLE IF EXISTS interview_question;
@@ -18,6 +23,9 @@ DROP TABLE IF EXISTS job;
 DROP TABLE IF EXISTS company;
 DROP TABLE IF EXISTS seeker_profile;
 DROP TABLE IF EXISTS sys_user;
+DROP TABLE IF EXISTS ai_task;
+DROP TABLE IF EXISTS ai_call_log;
+DROP TABLE IF EXISTS ai_job_vector;
 SET FOREIGN_KEY_CHECKS = 1;
 
 -- 1. 系统用户表（三种角色共用）
@@ -293,3 +301,29 @@ CREATE TABLE interview_chat_message (
     PRIMARY KEY (id),
     KEY idx_chat_app_session (application_id, session_no, id)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT = 'AI 文字面试对话记录';
+
+-- 15. 智能助手的对话与消息（用户和智能助手的一问一答；助手回答前可以查平台里的数据，查了什么记在消息上）
+CREATE TABLE assistant_conversation (
+    id            BIGINT       NOT NULL AUTO_INCREMENT,
+    user_id       BIGINT       NOT NULL COMMENT '对话属于哪个用户',
+    title         VARCHAR(100) NOT NULL DEFAULT '' COMMENT '标题：取这个对话的第一句问话',
+    message_count INT          NOT NULL DEFAULT 0 COMMENT '消息条数（用户和助手各算一条）',
+    created_at    DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at    DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '最后一条消息的时间；会话列表按它排',
+    PRIMARY KEY (id),
+    KEY idx_assistant_conversation_user (user_id, updated_at)
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT = '智能助手的对话';
+
+CREATE TABLE assistant_message (
+    id              BIGINT      NOT NULL AUTO_INCREMENT,
+    conversation_id BIGINT      NOT NULL COMMENT '属于哪个对话',
+    role            VARCHAR(16) NOT NULL COMMENT 'USER 用户 / ASSISTANT 助手',
+    content         TEXT        NOT NULL COMMENT '消息内容',
+    tool            VARCHAR(40) DEFAULT NULL COMMENT '助手回答前查了哪个数据工具；没查为空',
+    source          VARCHAR(16) DEFAULT NULL COMMENT '助手这句话的来源: MODEL 大模型 / RULE 本地规则；用户消息为空',
+    model           VARCHAR(60) DEFAULT NULL COMMENT '回答用的模型名称；本地规则回答为空',
+    fallback_reason VARCHAR(32) DEFAULT NULL COMMENT '退回本地规则的原因（NOT_CONFIGURED / RATE_LIMITED / TIMEOUT / BAD_RESPONSE / MODEL_ERROR）',
+    created_at      DATETIME    NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (id),
+    KEY idx_assistant_message_conversation (conversation_id, id)
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT = '智能助手的对话记录';

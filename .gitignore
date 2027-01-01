@@ -22,3 +22,9 @@ Thumbs.db
 
 # GitHub Copilot 的升级代理在本机生成的运行时文件（它自带的 .gitignore 也不让提交）
 .github/modernize/
+
+# Mole 清理工具在本机生成的临时分析输出
+.mole-*
+
+# archify 生成的架构图不上传
+.archify

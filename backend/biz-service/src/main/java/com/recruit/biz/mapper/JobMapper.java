@@ -22,7 +22,7 @@ public interface JobMapper extends BaseMapper<Job> {
             "(SELECT COUNT(*) FROM application a WHERE a.job_id = j.id AND a.created_at >= DATE_SUB(NOW(), INTERVAL 7 DAY)) AS recentApplicationCount ";
 
     /** 列表里带的公司的几项 */
-    String COMPANY_BRIEF = "c.name AS companyName, c.nature AS companyNature ";
+    String COMPANY_BRIEF = "c.name AS companyName, c.nature AS companyNature, ";
 
     /**
      * 岗位列表的筛选条件：关键字、城市、职位类别，加上筛选面板里的四个条件（学历 / 工作年限 / 薪资 / 公司性质）。

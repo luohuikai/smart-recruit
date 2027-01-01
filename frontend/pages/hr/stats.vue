@@ -98,6 +98,8 @@
 			</view>
 			<view class="empty" v-if="!stats.topJobs || !stats.topJobs.length">暂无数据</view>
 		</view>
+		<!-- 智能助手：右下角悬浮入口 -->
+		<assistant />
 	</view>
 </template>
 

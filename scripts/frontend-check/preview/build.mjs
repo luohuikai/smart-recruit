@@ -58,8 +58,10 @@ for (const page of pagesJson.pages) {
     // 改写之后只剩指向 /format.js、/ui.js、/paging.js、/mock.js 的单行 import；还有别的（比如多行 import）说明预览工具没覆盖到
     if (/^[ \t]*import[ \t](?!\{[^}]*\} from '\/(?:format|ui|paging|mock)\.js';[ \t]*$)/m.test(script)) throw new Error(relative + ': 有没处理掉的 import');
     if (!/export default\s*\{/.test(script)) throw new Error(relative + ': 找不到 export default {');
+    // 智能助手是独立组件（components/assistant/assistant.vue，页面里写 <assistant /> 引用），预览只装页面本身：这一行去掉，免得浏览器报“解析不了组件”
+    const template = descriptor.template.content.replace(/^[ \t]*(?:<!-- 智能助手[^\n]*-->\s*)?<assistant \/>[ \t]*\r?\n?/m, '');
     script = script.replace(/export default\s*\{/, 'const __component = {')
-        + `\n__component.template = ${JSON.stringify(descriptor.template.content)};\nexport default __component;\n`;
+        + `\n__component.template = ${JSON.stringify(template)};\nexport default __component;\n`;
     writeFileSync(join(site, 'p', key + '.mjs'), script, 'utf8');
 
     const pageCss = rpx2px(descriptor.styles.map((style) => style.content).join('\n'));

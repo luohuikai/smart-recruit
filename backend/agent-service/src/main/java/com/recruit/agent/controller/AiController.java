@@ -5,6 +5,7 @@ import com.recruit.agent.service.AiCall;
 import com.recruit.agent.service.AiCallRecorder;
 import com.recruit.agent.service.AiService;
 import com.recruit.agent.service.AiStatusService;
+import com.recruit.agent.service.AssistantService;
 import com.recruit.common.result.Result;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -30,6 +31,7 @@ public class AiController {
     private final AiService aiService;
     private final AiCallRecorder recorder;
     private final AiStatusService statusService;
+    private final AssistantService assistantService;
 
     /**
      * 大模型接入的状态：现在配的是哪个对话模型、哪个向量化模型、配置从哪来。只看配置，不调用大模型，
@@ -150,6 +152,37 @@ public class AiController {
     public Result<Map<String, Object>> jobDetail(@RequestBody Map<String, Object> body) {
         Map<String, Object> job = body.get("job") instanceof Map ? (Map<String, Object>) body.get("job") : Map.of();
         return Result.ok(aiService.jobDetail(job, AiCall.of(AiPurpose.JOB_DETAIL, "JOB", ref(body))));
+    }
+
+    /**
+     * 智能助手的第一步：判断回答用户这句话需不需要查平台里的数据、用哪个查询。tools 是当前用户能用的工具清单
+     * （biz-service 按角色给的），模型只能在清单里选。refId 为对话 ID
+     */
+    @PostMapping("/assistant-route")
+    public Result<Map<String, Object>> assistantRoute(@RequestBody Map<String, Object> body) {
+        return Result.ok(assistantService.route(
+                str(body.get("question")),
+                str(body.get("role")),
+                maps(body.get("history")),
+                maps(body.get("tools")),
+                ref(body),
+                AiCall.of(AiPurpose.ASSISTANT_ROUTE, "CONVERSATION", ref(body))));
+    }
+
+    /**
+     * 智能助手的回答：data 不为空表示查到了数据、按数据回答，为空表示按常识回答。流式生成，
+     * 页面在等的时候取 /internal/streams/assistant/{对话ID}。refId 为对话 ID
+     */
+    @PostMapping("/assistant-answer")
+    public Result<Map<String, Object>> assistantAnswer(@RequestBody Map<String, Object> body) {
+        return Result.ok(assistantService.answer(
+                str(body.get("question")),
+                str(body.get("role")),
+                maps(body.get("history")),
+                str(body.get("toolLabel")),
+                str(body.get("data")),
+                ref(body),
+                AiCall.of(AiPurpose.ASSISTANT_ANSWER, "CONVERSATION", ref(body))));
     }
 
     /**

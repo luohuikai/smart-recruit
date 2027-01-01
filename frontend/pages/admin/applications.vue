@@ -40,6 +40,8 @@
 
 		<view class="load-more" v-if="hasMore" @click="load(false)">加载更多 ↓</view>
 		<view class="list-end" v-else-if="list.length">— 已经到底了 —</view>
+		<!-- 智能助手：右下角悬浮入口 -->
+		<assistant />
 	</view>
 </template>
 

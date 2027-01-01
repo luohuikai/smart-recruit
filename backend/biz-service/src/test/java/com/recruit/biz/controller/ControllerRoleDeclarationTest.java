@@ -28,9 +28,9 @@ class ControllerRoleDeclarationTest {
 
     /** InternalController 走服务间凭证（X-Service-Token），没有用户登录态，不属于这里管 */
     private static final List<Class<?>> CONTROLLERS = List.of(AdminController.class, ApplicationController.class,
-            AiStatusController.class, EvaluationController.class, InterviewChatController.class, InterviewController.class,
-            JobController.class, NotificationController.class, QuestionController.class, ResumeController.class,
-            StatsController.class, TalentPoolController.class);
+            AiStatusController.class, AssistantController.class, EvaluationController.class, InterviewChatController.class,
+            InterviewController.class, JobController.class, NotificationController.class, QuestionController.class,
+            ResumeController.class, StatsController.class, TalentPoolController.class);
 
     /** 每个接口允许的角色，按“类名#方法名”写 */
     private static final Map<String, Set<String>> EXPECTED = Map.ofEntries(
@@ -40,6 +40,10 @@ class ControllerRoleDeclarationTest {
             Map.entry("AdminController#interviews", ADMIN), Map.entry("AdminController#talents", ADMIN),
             // 大模型接入状态：三个首页都能看；测试连接会真的调用大模型，只有管理员
             Map.entry("AiStatusController#status", ALL), Map.entry("AiStatusController#test", ADMIN),
+            // 智能助手：三种角色都能用，对话只属于本人，能查哪些数据由角色决定（都在服务里判断）
+            Map.entry("AssistantController#conversations", ALL), Map.entry("AssistantController#open", ALL),
+            Map.entry("AssistantController#create", ALL), Map.entry("AssistantController#messages", ALL),
+            Map.entry("AssistantController#send", ALL), Map.entry("AssistantController#streaming", ALL),
             // 投递
             Map.entry("ApplicationController#apply", SEEKER), Map.entry("ApplicationController#myList", SEEKER),
             Map.entry("ApplicationController#hrList", HR), Map.entry("ApplicationController#detail", ALL),

@@ -31,4 +31,14 @@ public class InternalStreamController {
         }
         return Result.ok(turn.toMap());
     }
+
+    /** 智能助手这一句回答已经说出来的部分；谁能看由 biz-service 判断（只有对话的所有者），这里只负责读 */
+    @GetMapping("/assistant/{conversationId}")
+    public Result<Map<String, Object>> assistantStream(@PathVariable Long conversationId) {
+        TurnStreams.Turn turn = streams.turn(TurnStreams.ASSISTANT, conversationId);
+        if (turn == null) {
+            return Result.ok(Map.of("phase", "none", "partial", ""));
+        }
+        return Result.ok(turn.toMap());
+    }
 }

@@ -1250,7 +1250,8 @@ async function testAiExposure() {
 
         // 服务间内部接口：网关不路由；用户 token、不带令牌、令牌不对都调不通；伪造的回写改不了分数
         const viaGatewayInternal = await api(tok('h1'), 'PUT', `/biz/internal/applications/${apps.A11}/match`, { score: 99 });
-        check('网关不暴露内部回写接口', viaGatewayInternal.code !== 200, desc(viaGatewayInternal));
+        // 服务里没有这个路径：404（不是 500“系统异常”，也不该把内部接口暴露出去）
+        check('网关不暴露内部回写接口(404)', statusIs(viaGatewayInternal, 404), desc(viaGatewayInternal));
         try {
             const path = `/internal/applications/${apps.A11}/match`;
             // 投递轮次对不上的结果：即使令牌正确也应被忽略
@@ -1373,6 +1374,182 @@ async function testAiStatus() {
     });
 }
 
+/** 本次创建的助手对话（含管理员的：管理员是内置账号，不跟测试账号一起清理，这里单独记下来） */
+const assistantConversations = [];
+
+/** 问智能助手一句。返回 {res, view}，view 是 {conversation, message}；建了新对话就记下编号，清理时删 */
+async function askAssistant(token, conversationId, content) {
+    const res = await api(token, 'POST', '/biz/assistant/send', { conversationId, content });
+    const view = res.data || {};
+    if (Number.isInteger(view.conversation?.id) && !assistantConversations.includes(view.conversation.id)) {
+        assistantConversations.push(view.conversation.id);
+    }
+    return { res, view };
+}
+
+/** 助手一句话的来源和当前的 AI 模式是否相符：message.source 和 aiMeta 一致，模型回答带模型名，规则回答带原因 */
+function assistantSourceOk(message) {
+    const meta = message?.aiMeta;
+    if (!sourceOk(meta) || meta.source !== message.source) {
+        return false;
+    }
+    if (meta.source === 'MODEL') {
+        return Boolean(meta.model) && meta.fallbackReason == null;
+    }
+    // 智能服务没在运行时那句固定的话没有“退回规则的原因”
+    return message.content === '智能服务暂时没有回应，请稍后再试。' || meta.fallbackReason === 'NOT_CONFIGURED' || FALLBACK_REASONS.includes(meta.fallbackReason);
+}
+
+const noteAssistant = (who, question, message) => metrics.assistant.push({ who, question, tool: message?.tool, source: message?.source, reply: message?.content });
+
+async function testAssistant() {
+    await run('智能助手', async () => {
+        metrics.assistant = [];
+        const anon = await api(null, 'GET', '/biz/assistant/open');
+        check('未登录不能用智能助手(401)', statusIs(anon, 401), desc(anon));
+
+        // 打开：接着最近的对话（没有就是空的），例句按角色给
+        const opened = await api(tok('s1'), 'GET', '/biz/assistant/open');
+        const ov = opened.data || {};
+        check('求职者打开助手：空的或者最近的对话，例句是求职者用得上的', isOk(opened) && Array.isArray(ov.messages)
+            && (ov.conversation === null || Number.isInteger(ov.conversation.id))
+            && Array.isArray(ov.suggestions) && ov.suggestions.length > 0 && ov.suggestions.every((s) => typeof s === 'string')
+            && /投了哪些岗位/.test(ov.suggestions.join(' ')),
+            `${desc(opened)} 对话 ${ov.conversation?.id ?? '无'}，例句 ${(ov.suggestions || []).length} 条`);
+
+        // 新对话：立刻有编号（页面边生成边显示要按编号取）；一句话都没说时再点还是它
+        const created = await api(tok('s1'), 'POST', '/biz/assistant/conversations');
+        const cv = created.data || {};
+        if (Number.isInteger(cv.conversation?.id)) {
+            assistantConversations.push(cv.conversation.id);
+        }
+        const again = await api(tok('s1'), 'POST', '/biz/assistant/conversations');
+        check('点“新对话”：给一个空的对话，再点沿用同一个、不重复建',
+            isOk(created) && Number.isInteger(cv.conversation?.id) && cv.conversation.messageCount === 0 && Array.isArray(cv.messages) && cv.messages.length === 0
+            && isOk(again) && again.data?.conversation?.id === cv.conversation?.id,
+            `${desc(created)} 编号 ${cv.conversation?.id}，再点得到 ${again.data?.conversation?.id}`);
+        const conversationId = cv.conversation?.id ?? null;
+
+        // 问自己的数据：先查“我的投递”，再按查到的回答
+        const ask1 = await askAssistant(tok('s1'), conversationId, '我投了哪些岗位？');
+        const m1 = ask1.view.message || {};
+        noteAssistant('求职者', '我投了哪些岗位？', m1);
+        check('求职者问“我投了哪些岗位”：先查“我的投递”再回答，来源与 AI 模式相符',
+            isOk(ask1.res) && m1.role === 'ASSISTANT' && m1.tool === 'my_applications' && m1.toolLabel === '我的投递'
+            && typeof m1.content === 'string' && m1.content.length >= 10 && assistantSourceOk(m1) && /投递|投了|申请|岗位/.test(m1.content),
+            `${desc(ask1.res)} 查了 ${m1.tool}（${m1.toolLabel}），来源 ${sourceText(m1.aiMeta)}，回答「${(m1.content || '').slice(0, 60)}」`);
+
+        // 一问一答都落库：标题取第一句问话，消息数加二
+        const view = await api(tok('s1'), 'GET', `/biz/assistant/conversations/${conversationId}`);
+        const v = view.data || {};
+        const roles = (v.messages || []).map((m) => m.role);
+        check('一问一答都存进对话：标题取第一句问话，消息数加二',
+            isOk(view) && v.conversation?.title === '我投了哪些岗位？' && v.conversation?.messageCount === 2 && roles.join(',') === 'USER,ASSISTANT'
+            && v.messages[0]?.content === '我投了哪些岗位？' && v.messages[1]?.id === m1.id,
+            `${desc(view)} 标题「${v.conversation?.title}」，${roles.join(',')}`);
+        dbCheck('对话和消息写进了 assistant_conversation / assistant_message，查了哪个工具、来源、模型名或降级原因都记在消息上',
+            `SELECT c.title, c.message_count, m.role, m.tool, m.source, m.model, m.fallback_reason FROM assistant_conversation c
+             JOIN assistant_message m ON m.conversation_id = c.id WHERE c.id = ${conversationId} ORDER BY m.id`,
+            (rows) => (rows.length === 2 && rows[1][0] === '我投了哪些岗位？' && rows[1][1] === '2' && rows[0][2] === 'USER' && rows[1][2] === 'ASSISTANT'
+                && rows[1][3] === 'my_applications' && rows[1][4] === m1.source && (m1.source !== 'MODEL' || rows[1][5] === m1.aiMeta?.model)
+                && (m1.source !== 'RULE' || rows[1][6] === (m1.aiMeta?.fallbackReason ?? null))
+                ? true : JSON.stringify(rows)));
+
+        // 会话列表：说过的都在、没说过话的空对话不在
+        const list = await api(tok('s1'), 'GET', '/biz/assistant/conversations');
+        const items = list.data || [];
+        check('会话列表：说过的对话都在，标题、条数、时间齐全', isOk(list) && Array.isArray(items)
+            && items.some((c) => c.id === conversationId && c.title === '我投了哪些岗位？' && c.messageCount === 2)
+            && items.every((c) => c.messageCount > 0 && typeof c.title === 'string' && c.updatedAt),
+            `${desc(list)} ${items.length} 个`);
+
+        // 说完了以后再取流式进度：阶段是 done 或 none
+        const stream = await api(tok('s1'), 'GET', `/biz/assistant/conversations/${conversationId}/stream`);
+        check('回答结束后取流式进度：阶段 done 或 none，partial 是字符串',
+            isOk(stream) && ['done', 'none'].includes(stream.data?.phase) && typeof stream.data?.partial === 'string',
+            `${desc(stream)} ${JSON.stringify(stream.data)}`);
+
+        // 常识问题不查数据
+        const ask2 = await askAssistant(tok('s1'), conversationId, '简历里的项目经历应该怎么写？');
+        const m2 = ask2.view.message || {};
+        noteAssistant('求职者', '简历里的项目经历应该怎么写？', m2);
+        check('常识问题不查数据、直接回答；标题不变，消息数再加二',
+            isOk(ask2.res) && m2.role === 'ASSISTANT' && m2.tool == null && m2.toolLabel == null && m2.content?.length >= 10 && assistantSourceOk(m2)
+            && ask2.view.conversation?.title === '我投了哪些岗位？' && ask2.view.conversation?.messageCount === 4,
+            `${desc(ask2.res)} 查了 ${m2.tool ?? '没查'}，来源 ${sourceText(m2.aiMeta)}，回答「${(m2.content || '').slice(0, 60)}」`);
+
+        // HR 问自己岗位上的数据。“收到了多少投递”问的是个数，“收到的投递”和“招聘看板”里都有它，查哪个都算对；
+        // 求职者的工具（我的投递、我的面试）才是查不到的
+        const hr = await askAssistant(tok('h1'), null, '我收到了多少投递？');
+        const mh = hr.view.message || {};
+        noteAssistant('HR', '我收到了多少投递？', mh);
+        const hrToolOk = (mh.tool === 'hr_applications' && mh.toolLabel === '收到的投递') || (mh.tool === 'hr_stats' && mh.toolLabel === '招聘看板');
+        check('HR 问“收到了多少投递”：查 HR 自己的“收到的投递”或“招聘看板”', isOk(hr.res) && mh.role === 'ASSISTANT' && hrToolOk
+            && mh.content?.length >= 10 && assistantSourceOk(mh) && /投递|简历|候选人/.test(mh.content || ''),
+            `${desc(hr.res)} 查了 ${mh.tool}（${mh.toolLabel}），来源 ${sourceText(mh.aiMeta)}，回答「${(mh.content || '').slice(0, 60)}」`);
+        if (RUN_ADMIN && adminToken) {
+            const ad = await askAssistant(adminToken, null, '平台现在有多少用户？');
+            const ma = ad.view.message || {};
+            noteAssistant('管理员', '平台现在有多少用户？', ma);
+            check('管理员问平台数据：查“平台统计”', isOk(ad.res) && ma.tool === 'platform_stats' && ma.toolLabel === '平台统计' && ma.content?.length >= 10 && assistantSourceOk(ma),
+                `${desc(ad.res)} 查了 ${ma.tool}（${ma.toolLabel}），来源 ${sourceText(ma.aiMeta)}，回答「${(ma.content || '').slice(0, 60)}」`);
+        }
+
+        // 对话只属于本人
+        const theirs = await api(tok('s2'), 'GET', `/biz/assistant/conversations/${conversationId}`);
+        const theirsStream = await api(tok('s2'), 'GET', `/biz/assistant/conversations/${conversationId}/stream`);
+        const theirsSend = await api(tok('s2'), 'POST', '/biz/assistant/send', { conversationId, content: '看看别人的对话' });
+        const missing = await api(tok('s1'), 'GET', '/biz/assistant/conversations/999999');
+        check('对话只属于本人：别人读不了、也往里发不了(403)；不存在的对话(404)',
+            statusIs(theirs, 403) && statusIs(theirsStream, 403) && statusIs(theirsSend, 403) && statusIs(missing, 404),
+            `${desc(theirs)} | ${desc(theirsStream)} | ${desc(theirsSend)} | ${desc(missing)}`);
+        const blank = await api(tok('s1'), 'POST', '/biz/assistant/send', { conversationId, content: '   ' });
+        const tooLong = await api(tok('s1'), 'POST', '/biz/assistant/send', { conversationId, content: '长'.repeat(1001) });
+        const count = await api(tok('s1'), 'GET', `/biz/assistant/conversations/${conversationId}`);
+        check('空话和超长的话不收(400)，也不存进对话', statusIs(blank, 400) && statusIs(tooLong, 400) && count.data?.conversation?.messageCount === 4,
+            `${desc(blank)} | ${desc(tooLong)} | 消息数 ${count.data?.conversation?.messageCount}`);
+
+        if (LLM_KEY) {
+            // 连点两下：同一个对话一次只回答一句。大模型要想几秒，第二下会被挡住（本地规则模式答得太快，这一项不测）
+            const [x, y] = await Promise.all([
+                api(tok('s1'), 'POST', '/biz/assistant/send', { conversationId, content: '我投的岗位现在都是什么状态？' }),
+                api(tok('s1'), 'POST', '/biz/assistant/send', { conversationId, content: '我投的岗位现在都是什么状态？' }),
+            ]);
+            const codes = [x, y].map((r) => r.code).sort();
+            const loser = x.code === 429 ? x : y;
+            const winner = x.code === 200 ? x : y;
+            if (winner.code === 200) {
+                noteAssistant('求职者', '我投的岗位现在都是什么状态？', winner.data?.message || {});
+            }
+            const after = await api(tok('s1'), 'GET', `/biz/assistant/conversations/${conversationId}`);
+            check('同一个对话连点两下：一句在答，另一句被挡住(429)，只多出一问一答',
+                JSON.stringify(codes) === JSON.stringify([200, 429]) && loser.message === '上一句还在回答，请稍候再发'
+                && winner.data?.message?.tool === 'my_applications' && after.data?.conversation?.messageCount === 6,
+                `${desc(x)} | ${desc(y)} | 消息数 ${after.data?.conversation?.messageCount}`);
+        } else {
+            skip('同一个对话连点两下只回答一句', '本地规则模式答得太快，挡不住；配了 Key 时才测');
+        }
+
+        const ids = Object.values(users).map((u) => u.id).filter(Boolean);
+        if (ids.length === 0) {
+            skip('助手的调用（选查询、回答）都记进调用日志', '测试账号没有注册成功');
+        } else {
+            dbCheck('助手的调用（选查询、回答）都记进调用日志，来源与 AI 模式一致',
+                `SELECT purpose, source, fallback_reason, COUNT(*) FROM ai_call_log
+                 WHERE user_id IN (${ids.join(',')}) AND purpose IN ('ASSISTANT_ROUTE', 'ASSISTANT_ANSWER') GROUP BY purpose, source, fallback_reason`,
+                (rows) => {
+                    const seen = new Set(rows.map((r) => r[0]));
+                    const missing = ['ASSISTANT_ROUTE', 'ASSISTANT_ANSWER'].filter((purpose) => !seen.has(purpose));
+                    if (missing.length) {
+                        return `缺少 ${missing.join(' / ')}；已有 ${[...seen].join(' / ') || '无'}`;
+                    }
+                    const wrong = rows.filter((r) => !sourceOk({ source: r[1], fallbackReason: r[2] }));
+                    return wrong.length === 0 ? true : `来源不符: ${wrong.map((r) => r.join(' / ')).join('; ')}`;
+                });
+        }
+    });
+}
+
 async function testLogout() {
     await run('登出', async () => {
         // 先删简历（登出后就不能删了），避免把上传文件留在磁盘上
@@ -1399,7 +1576,7 @@ async function testLogout() {
 
 async function testAiCallLog() {
     await run('AI 调用日志', async () => {
-        // 九种 AI 能力在上面都触发过了（含面试复核），每一种都应在调用日志里留下一行，来源与当前的 AI 模式一致
+        // 十一种 AI 能力在上面都触发过了（含面试复核、智能助手的选查询和回答），每一种都应在调用日志里留下一行，来源与当前的 AI 模式一致
         const ids = Object.values(users).map((u) => u.id).filter(Boolean);
         if (ids.length === 0) {
             skip('每种 AI 能力都有调用日志', '测试账号没有注册成功');
@@ -1410,7 +1587,8 @@ async function testAiCallLog() {
              GROUP BY purpose, source, fallback_reason`,
             (rows) => {
                 metrics.aiCallSources = rows;
-                const expected = ['PARSE_RESUME', 'MATCH', 'RECOMMEND', 'QUESTIONS', 'INTERVIEW_CHAT', 'EVALUATE', 'INTERVIEW_REVIEW', 'JOB_DETAIL'];
+                const expected = ['PARSE_RESUME', 'MATCH', 'RECOMMEND', 'QUESTIONS', 'INTERVIEW_CHAT', 'EVALUATE', 'INTERVIEW_REVIEW', 'JOB_DETAIL',
+                    'ASSISTANT_ROUTE', 'ASSISTANT_ANSWER'];
                 const seen = new Set(rows.map((r) => r[0]));
                 const missing = expected.filter((purpose) => !seen.has(purpose));
                 if (missing.length) {
@@ -1450,6 +1628,9 @@ async function testAiCallLog() {
 // ============================================================
 // 清理
 // ============================================================
+/** 本次记下编号的助手对话：加到清理语句的 WHERE 里（前面已经有条件，这里只接 OR）。column 是表里放对话编号的那一列 */
+const assistantSql = (column) => (assistantConversations.length ? ` OR ${column} IN (${assistantConversations.join(',')})` : '');
+
 function cleanupSql() {
     const names = ownedUsernames().map((u) => `'${u}'`).join(',');
     const byUser = `SELECT id FROM sys_user WHERE username IN (${names})`;
@@ -1467,6 +1648,9 @@ function cleanupSql() {
         `DELETE FROM application WHERE seeker_id IN (${byUser}) OR hr_user_id IN (${byUser});`,
         `DELETE FROM talent_pool WHERE hr_user_id IN (${byUser}) OR seeker_id IN (${byUser});`,
         `DELETE FROM notification WHERE user_id IN (${byUser});`,
+        // 智能助手的对话：测试账号的，加上本次记下编号的（管理员是内置账号，他的对话按编号删）
+        `DELETE FROM assistant_message WHERE conversation_id IN (SELECT id FROM assistant_conversation WHERE user_id IN (${byUser}))${assistantSql('conversation_id')};`,
+        `DELETE FROM assistant_conversation WHERE user_id IN (${byUser})${assistantSql('id')};`,
         `DELETE FROM resume WHERE seeker_id IN (${byUser});`,
         `DELETE FROM job WHERE hr_user_id IN (${byUser});`,
         `DELETE FROM company WHERE hr_user_id IN (${byUser});`,
@@ -1529,6 +1713,7 @@ async function main() {
         await testSkillDictionaryAndProfile();
         await testAiExposure();
         await testAiStatus();
+        await testAssistant();
         await testNotificationsStatsAdmin();
         await testAiCallLog();
         await testLogout();
@@ -1587,6 +1772,11 @@ async function main() {
         console.log(`  关键词：${(d.keywords || []).join(' | ')}`);
         console.log(`  我们在找谁：${d.lookingFor}`);
         (d.responsibilities || []).forEach((r, i) => console.log(`  职责 ${i + 1}：${r}`));
+    }
+    if (metrics.assistant) {
+        // 智能助手的问答也打出来：选的查询对不对、回答有没有照着数据说，只能人工看
+        console.log('\n智能助手:');
+        metrics.assistant.forEach((a) => console.log(`  ${a.who}问「${a.question}」  查了 ${a.tool || '没查'}  来源 ${a.source}\n     ${String(a.reply || '').replace(/\n/g, '\n     ')}`));
     }
     if (metrics.trace?.steps) {
         console.log('\n智能体协作记录（这份投递依次经过的智能体）:');

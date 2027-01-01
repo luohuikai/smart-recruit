@@ -222,6 +222,8 @@
 				<button class="btn bar-btn" :disabled="job.applied" @click="openApply">{{ job.applied ? '已投递' : '立即投递' }}</button>
 			</view>
 		</view>
+		<!-- 智能助手：右下角悬浮入口 -->
+		<assistant />
 	</view>
 </template>
 

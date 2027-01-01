@@ -143,6 +143,8 @@
 				<view class="empty" v-if="!stats.applicationStatusDist || !stats.applicationStatusDist.length">暂无投递数据</view>
 			</view>
 		</view>
+		<!-- 智能助手：右下角悬浮入口 -->
+		<assistant />
 	</view>
 </template>
 
